@@ -1130,6 +1130,21 @@ function wordsLearned(){return Object.keys(S.words).length;}
 function lessonsDone(){return Object.values(S.units).filter(u=>u.done).length;}
 function totalMin(){return Math.round(Object.values(S.days).reduce((a,r)=>a+(r.s||0),0)/60);}
 function dueWords(){const t=today(); return Object.keys(S.words).filter(id=>S.words[id].due<=t && WORD[id]);}
+// Words she answered wrong and hasn't mastered yet (not yet 2 correct in a row).
+function trickyWords(){return Object.keys(S.words).filter(id=>WORD[id] && (S.words[id].miss||0)>0 && (S.words[id].streak||0)<2);}
+// The pool for the daily test: her tricky words + due words, topped up with other
+// learned words so the test is always a worthwhile refresher.
+function testPool(){
+  const tricky=trickyWords(), have=new Set(tricky);
+  const due=dueWords().filter(id=>!have.has(id)); due.forEach(id=>have.add(id));
+  let pool=[...tricky,...due];
+  if(pool.length<6){
+    const extra=Object.keys(S.words).filter(id=>WORD[id]&&!have.has(id));
+    pool=pool.concat(shuffle(extra).slice(0,6-pool.length));
+  }
+  return pool;
+}
+function testDoneToday(){const r=S.days[today()]; return !!(r&&r.test);}
 function unitDone(id){return !!(S.units[id]&&S.units[id].done);}
 function unitUnlocked(u){
   if(u.level.id==="px")return true;
@@ -1478,6 +1493,35 @@ function rSentence(){
   </div>`;
 }
 
+/* ---------- words to practice (words she got wrong) ---------- */
+function rTricky(){
+  const ids=trickyWords();
+  return `
+  <div class="topbar"><button class="backbtn" data-a="tab:home">‹ ${T("Back","返回")}</button><div class="screen-title">🧠 ${T("Words to Practice","要复习的词")}</div></div>
+  <div class="stack">
+    ${ids.length?`
+    <div class="card" style="text-align:center">
+      <div class="done-sub">${T("These are words you found tricky. Study them, then test yourself!","这些是你答错过的词。先复习，再测一测自己！")}</div>
+    </div>
+    <button class="btn btn-primary" data-a="test:tricky">📝 ${T(`Test these ${ids.length} word${ids.length>1?"s":""}`,`测试这 ${ids.length} 个词`)}</button>
+    ${ids.map(id=>{const w=WORD[id]; const m=S.words[id].miss||0; return `
+    <div class="card sent-saved">
+      <div class="grow">
+        <div class="sent-text">${w.en}<span class="zh inline" style="font-weight:700"> · ${w.zh}</span></div>
+        <div class="set-help">${T(`got wrong ${m} time${m>1?"s":""}`,`答错了 ${m} 次`)}</div>
+      </div>
+      <button class="speak-btn small sndonly" data-a="say" data-say="${esc(w.en)}">🔊</button>
+      <button class="chip" style="min-height:2.6rem" data-a="study:${id}">${T("Study","学习")}</button>
+    </div>`;}).join("")}`:`
+    <div class="card" style="text-align:center">
+      <div style="font-size:2.6rem">🎉</div>
+      <div class="done-line">${T("No tricky words!","没有要复习的词！")}</div>
+      <div class="done-sub">${T("You're on top of the words you've learned. Keep going — any you get wrong will appear here.","你已经掌握了学过的单词。继续加油——以后答错的词会出现在这里。")}</div>
+    </div>
+    <button class="btn btn-primary" data-a="tab:home">${T("Back to Today","回到今天")}</button>`}
+  </div>`;
+}
+
 /* ---------- toast ---------- */
 let toastT=null;
 function toast(html){
@@ -1504,7 +1548,7 @@ function render(){
     const b=document.getElementById("tab-"+t);
     if(b)b.classList.toggle("on",UI.tab===t&&UI.screen!=="welcome");
   });
-  const r={welcome:rWelcome,home:rHome,levels:rLevels,units:rUnits,lesson:rLesson,review:rLesson,progress:rProgress,settings:rSettings,sentence:rSentence}[UI.screen]||rHome;
+  const r={welcome:rWelcome,home:rHome,levels:rLevels,units:rUnits,lesson:rLesson,review:rLesson,progress:rProgress,settings:rSettings,sentence:rSentence,tricky:rTricky}[UI.screen]||rHome;
   app.innerHTML=r();
   window.scrollTo(0,0);
   afterRender();
@@ -1569,6 +1613,9 @@ function rHome(){
   const pct=Math.min(1,min/S.set.goal);
   const due=dueWords().length;
   const nu=nextUnit();
+  const tricky=trickyWords().length;
+  const canTest=testPool().length>0;
+  const testDone=testDoneToday();
   const pid=PHRASE_LIST[Math.floor(Date.now()/864e5)%PHRASE_LIST.length];
   const pod=WORD[pid];
   const R=16,C=2*Math.PI*R;
@@ -1610,8 +1657,20 @@ function rHome(){
       <div class="done-line">${T("You finished every lesson!","你完成了所有课程！")}</div>
       <div class="done-sub">${T("Keep your words fresh with daily reviews.","每天复习，保持记忆。")}</div>
     </div>`}
-    ${due>0?`
-    <button class="btn btn-gold" data-a="review">🔁 ${T(`Review ${due} word${due>1?"s":""}`,`复习 ${due} 个单词`)}</button>`:""}
+    ${canTest?(testDone?`
+    <div class="card" style="display:flex;align-items:center;gap:.7rem">
+      <span style="font-size:1.6rem">✅</span>
+      <div class="grow"><div class="stat-lab" style="font-size:1rem;font-weight:800">${T("Today's test is done — well done!","今天的测验完成了，真棒！")}</div></div>
+      <button class="linkbtn" data-a="test">${T("Again","再测")}</button>
+    </div>`:`
+    <button class="continue-card" data-a="test" style="background:var(--gold);color:#3a2c08">
+      <div class="eyebrow" style="color:#3a2c08;opacity:.7">Daily test · 每日测验</div>
+      <div class="big">📝 ${T("Refresh your memory","复习巩固记忆")}</div>
+      <div class="sub" style="color:#3a2c08;opacity:.9">${T("Words & sentences — a quick check","单词和句子——快速测一测")}</div>
+      <div class="go" style="background:rgba(0,0,0,.14)">${T("Start test ➜","开始测验")}</div>
+    </button>`):""}
+    ${tricky>0?`
+    <button class="btn btn-soft" data-a="tricky">🧠 ${T(`Words to practice (${tricky})`,`要复习的词（${tricky}）`)}</button>`:""}
     <div class="card pod-card">
       <div class="eyebrow">Phrase of the day · 每日一句</div>
       <div class="phrase-en">${pod.en}</div>
@@ -1704,6 +1763,23 @@ function startReview(){
   L={unit:null, words, i:0, stage:"quiz", review:true, q:makeQuiz(words,true)};
   UI.screen="review"; render();
 }
+// Daily test (or a focused test of a given id list). Tests word identity AND sentences.
+function startTest(ids){
+  ids=shuffle(ids&&ids.length?ids:testPool()).slice(0,12);
+  if(!ids.length)return;
+  micReset();
+  const words=ids.map(id=>WORD[id]);
+  L={unit:null, words, i:0, stage:"quiz", review:true, test:true, q:makeQuiz(words,true)};
+  UI.screen="review"; render();
+}
+// Re-learn one or more tricky words with the full learn card (audio, example, sentence).
+function startStudy(ids){
+  const words=(Array.isArray(ids)?ids:[ids]).map(id=>WORD[id]).filter(Boolean);
+  if(!words.length)return;
+  micReset();
+  L={unit:null, words, i:0, stage:"learn", review:false, study:true, sentOpen:false};
+  UI.screen="lesson"; render();
+}
 function makeQuiz(words,isReview){
   const pick=shuffle(words).slice(0,Math.min(isReview?15:8,words.length));
   const types=isReview?["build","enzh","zhen","build","listen"]:["build","enzh","build","listen","build","zhen","build","enzh"];
@@ -1773,7 +1849,7 @@ function rLearn(){
   </div>`:`
   <button class="btn btn-soft" style="margin-top:1rem" data-a="learn-sent:open">✍️ ${T("Make a sentence with this word","用这个词造句")}</button>`)}
   <div class="stack" style="margin-top:1rem">
-    <button class="btn btn-primary" data-a="learn:next">${L.i+1<n?T("Next","下一个"):T("Practise what you learned ➜","开始练习")}</button>
+    <button class="btn btn-primary" data-a="learn:next">${L.i+1<n?T("Next","下一个"):(L.study?T("Done ✓","完成 ✓"):T("Practise what you learned ➜","开始练习"))}</button>
     ${L.i>0?`<button class="btn btn-plain" data-a="learn:prev">${T("‹ Previous","上一个")}</button>`:""}
   </div>`;
 }
@@ -1874,17 +1950,19 @@ function continueQuiz(){
   render();
 }
 function applySRS(id,ok){
-  const t=today();
   const INT=[1,1,3,7,14,30,60];
   let w=S.words[id];
   if(!w){w=S.words[id]={b:1,due:""};}
-  if(L.review){
+  // Track wrong answers so we can gather her "tricky" words. A word leaves the
+  // tricky list once she gets it right twice in a row (streak>=2).
+  if(ok){w.streak=(w.streak||0)+1;}
+  else {w.streak=0; w.miss=(w.miss||0)+1; w.lastMiss=today();}
+  if(L&&L.review){
     w.b=ok?Math.min(w.b+1,6):1;
   }else{
     if(!ok)w.b=1;
   }
-  const d=day(INT[w.b]||1);
-  w.due=ymd(d);
+  w.due=ymd(day(INT[w.b]||1));
   save();
 }
 function finishLesson(){
@@ -1895,6 +1973,7 @@ function finishLesson(){
   const rec=dayRec();
   if(L.review){
     rec.r+=total;
+    if(L.test)rec.test=1;
   }else{
     const u=L.unit;
     L.words.forEach(w=>{if(!S.words[w.id]){S.words[w.id]={b:1,due:ymd(day(1))};}});
@@ -1908,28 +1987,32 @@ function finishLesson(){
 }
 function rDone(){
   const st=streak();
-  const isR=L.review;
+  const isR=L.review, isTest=L.test;
   const nu=nextUnit();
+  const tricky=trickyWords().length;
   return `
   <div class="done-wrap">
-    <div class="done-emoji">${isR?"🧠":"🎉"}</div>
+    <div class="done-emoji">${isTest?"📝":isR?"🧠":"🎉"}</div>
     ${isR?"":`<div class="done-stars">
       ${[1,2,3].map(i=>`<span class="${i<=L.stars?"":"off"}">★</span>`).join("")}
     </div>`}
-    <div class="done-line">${isR?T("Review complete!","复习完成！"):T("Lesson complete!","课程完成！")}</div>
+    <div class="done-line">${isTest?T("Test complete!","测验完成！"):isR?T("Review complete!","复习完成！"):T("Lesson complete!","课程完成！")}</div>
     <div class="done-sub">${T(`You got ${L.q.right} of ${L.q.right+L.q.wrong} right`,`答对 ${L.q.right} 题，共 ${L.q.right+L.q.wrong} 题`)}
       ${isR?"":"<br>"+T(`+${L.words.length} words practised`,`练习了 ${L.words.length} 个单词`)}</div>
     <div class="done-sub" style="margin-top:.5rem">🔥 ${st.n} ${T("day streak","天连续学习")}</div>
   </div>
   <div class="stack">
+    ${isTest&&tricky>0?`<button class="btn btn-primary" data-a="tricky">🧠 ${T(`Practise ${tricky} tricky word${tricky>1?"s":""}`,`复习 ${tricky} 个答错的词`)}</button>`:""}
     ${!isR&&nu?`<button class="btn btn-primary" data-a="start:${nu.id}">${T("Next lesson ➜","下一课")}</button>`:""}
-    <button class="btn ${isR||!nu?"btn-primary":"btn-soft"}" data-a="tab:home">${T("Back to Today","回到今天")}</button>
+    <button class="btn ${(isR&&!(isTest&&tricky>0))||!nu?"btn-primary":"btn-soft"}" data-a="tab:home">${T("Back to Today","回到今天")}</button>
   </div>`;
 }
 function exitLesson(){
+  const study=L&&L.study;
   const lvl=L&&L.unit?L.unit.level.id:null;
   L=null; micReset();
-  if(lvl){UI.screen="units"; UI.level=lvl; UI.tab="levels";}
+  if(study){UI.screen="tricky"; UI.tab="home";}
+  else if(lvl){UI.screen="units"; UI.level=lvl; UI.tab="levels";}
   else {UI.screen="home"; UI.tab="home";}
   render();
 }
@@ -2002,6 +2085,12 @@ function rProgress(){
       <div class="eyebrow" style="margin-bottom:.5rem">This week · 本周</div>
       ${chartSVG()}
     </div>
+    <button class="card sent-saved" style="width:100%;text-align:left" data-a="tricky">
+      <span style="font-size:1.9rem">🧠</span>
+      <span class="grow"><span class="nm">${T("Words to Practice","要复习的词")}</span>
+        <span class="set-help" style="display:block">${trickyWords().length?T(`${trickyWords().length} word${trickyWords().length>1?"s":""} to review`,`有 ${trickyWords().length} 个词要复习`):T("No tricky words right now — great!","暂时没有要复习的词，很棒！")}</span></span>
+      <span style="font-weight:900;color:var(--accent);font-size:1.2rem">➜</span>
+    </button>
     <button class="card sent-saved" style="width:100%;text-align:left" data-a="sentence:list">
       <span style="font-size:1.9rem">✍️</span>
       <span class="grow"><span class="nm">${T("My Sentences","我的句子")}</span>
@@ -2152,11 +2241,18 @@ document.addEventListener("click",e=>{
     case "exit": exitLesson(); break;
     case "learn":
       micReset();
-      if(arg==="next"){ if(L.i+1<L.words.length){L.i++;} else {L.stage="quiz"; L.q=makeQuiz(L.words,false);} }
+      if(arg==="next"){
+        if(L.i+1<L.words.length){L.i++;}
+        else if(L.study){L=null; UI.screen="tricky"; render(); break;}  // study mode: no quiz, back to the list
+        else {L.stage="quiz"; L.q=makeQuiz(L.words,false);}
+      }
       else if(arg==="prev"&&L.i>0){L.i--;}
       if(L&&L.stage==="learn"&&L.sentOpen&&L.words[L.i]){SENT.word=L.words[L.i]; SENT.res=null; SENT.heard=""; SENT.draft=""; SENT.gram=null;} // rebind maker to the new word
       render();
       break;
+    case "tricky": L=null; UI.screen="tricky"; UI.tab="home"; render(); break;
+    case "study": startStudy(arg); break;
+    case "test": startTest(arg==="tricky"?trickyWords():null); break;
     case "learn-sent":
       if(arg==="open"){L.sentOpen=true; SENT.ctx="lesson"; SENT.word=L.words[L.i]; SENT.res=null; SENT.heard=""; SENT.draft=""; SENT.gram=null;}
       else {L.sentOpen=false; SENT.res=null; SENT.heard=""; SENT.draft=""; SENT.gram=null;}
