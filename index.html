@@ -1093,7 +1093,7 @@ const PHRASE_LIST=PHRASES.units.flatMap(u=>u.words.map((w,i)=>u.id+":"+i));
    ============================================================ */
 const KEY="mumsDailyEnglish.v1";
 const DEFAULTS={set:{zh:1,sound:1,big:0,goal:10,rate:.9,level:"l1",remind:"09:00",mic:1},
-  first:1, words:{}, units:{}, days:{}, sentences:[], created:""};
+  first:1, words:{}, units:{}, days:{}, sentences:[], resume:{}, created:""};
 const clone=o=>JSON.parse(JSON.stringify(o));
 let S=load();
 function load(){
@@ -1753,7 +1753,14 @@ function shuffle(a){a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 function startLesson(unitId){
   const u=UNIT[unitId]; if(!u)return;
   micReset();
-  L={unit:u, words:u.words.map((w,i)=>WORD[u.id+":"+i]), i:0, stage:"learn", review:false, sentOpen:false};
+  const words=u.words.map((w,i)=>WORD[u.id+":"+i]);
+  // Resume from the last word she was studying in this unit (saved per unit).
+  S.resume=S.resume||{};
+  let start=S.resume[unitId]|0;
+  if(!(start>0&&start<words.length))start=0;
+  L={unit:u, words, i:start, stage:"learn", review:false, sentOpen:false};
+  if(start>0)toast(T("Resuming where you left off","从上次的地方继续"));
+  S.resume[unitId]=start; save();
   UI.screen="lesson"; render();
 }
 function startReview(){
@@ -1981,6 +1988,7 @@ function finishLesson(){
     const old=S.units[u.id]||{};
     S.units[u.id]={done:1,stars:Math.max(stars,old.stars||0)};
     rec.l+=1; rec.w+=L.words.length;
+    if(S.resume)delete S.resume[u.id]; // lesson finished — next time start fresh
     L.stars=stars;
   }
   save(); render();
@@ -2247,6 +2255,7 @@ document.addEventListener("click",e=>{
         else {L.stage="quiz"; L.q=makeQuiz(L.words,false);}
       }
       else if(arg==="prev"&&L.i>0){L.i--;}
+      if(L&&L.stage==="learn"&&L.unit&&!L.study&&!L.review){S.resume=S.resume||{}; S.resume[L.unit.id]=L.i; save();} // remember the last word she studied
       if(L&&L.stage==="learn"&&L.sentOpen&&L.words[L.i]){SENT.word=L.words[L.i]; SENT.res=null; SENT.heard=""; SENT.draft=""; SENT.gram=null;} // rebind maker to the new word
       render();
       break;
@@ -2312,6 +2321,11 @@ document.addEventListener("change",e=>{
 document.addEventListener("click",e=>{
   if(e.target.closest("[data-a-link]")){S.set.remindSet=1; save();}
 });
+
+/* ---------- flush state immediately when the app is closed/backgrounded ---------- */
+function flushSave(){try{clearTimeout(saveT); localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flushSave();});
+window.addEventListener("pagehide",flushSave);
 
 /* ---------- active-time tracking ---------- */
 setInterval(()=>{
