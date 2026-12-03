@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#177a4c">
+<title>Everyday English Phrasebook</title>
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Noto+Sans+SC:wght@400;700;900&display=swap">
+<style>
+:root{
+  --bg:#f6f3ec; --surface:#fffdf8; --surface2:#f1ede2; --ink:#27241d; --ink2:#6b665a;
+  --muted:#96907f; --line:#e7e1d2; --accent:#177a4c; --accent-ink:#fff; --accent-soft:#e2f1e8;
+  --gold:#d98e04; --gold-soft:#faf0da; --shadow:0 1px 2px rgba(68,58,36,.06),0 6px 18px rgba(68,58,36,.07);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#15130f; --surface:#201d17; --surface2:#2a261e; --ink:#f3efe5; --ink2:#b4ad9c; --muted:#8a8373;
+  --line:#363126; --accent:#3dbd7d; --accent-ink:#0c2417; --accent-soft:#1d3528; --gold:#e8a93c; --gold-soft:#372c15;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.35); color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#15130f; --surface:#201d17; --surface2:#2a261e; --ink:#f3efe5; --ink2:#b4ad9c; --muted:#8a8373;
+  --line:#363126; --accent:#3dbd7d; --accent-ink:#0c2417; --accent-soft:#1d3528; --gold:#e8a93c; --gold-soft:#372c15;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.35); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Nunito","Noto Sans SC","Segoe UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+  font-size:17px; line-height:1.5; -webkit-tap-highlight-color:transparent;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+body.big{font-size:19.5px}
+.wrap{max-width:46rem; margin:0 auto; padding:0 1rem 5rem}
+header{position:sticky; top:env(safe-area-inset-top,0px); z-index:30; background:var(--bg);
+  padding:.7rem 0 .5rem; border-bottom:1px solid var(--line)}
+.titlerow{display:flex; align-items:center; gap:.7rem; max-width:46rem; margin:0 auto; padding:0 1rem}
+.logo{width:3rem; height:3rem; border-radius:24%; overflow:hidden; flex:none; box-shadow:var(--shadow)}
+.logo svg{width:100%; height:100%; display:block}
+h1{margin:0; font-size:1.4rem; font-weight:900; line-height:1.1}
+h1 .zh{display:block; font-size:.9rem; font-weight:700; color:var(--ink2)}
+.tools{display:flex; gap:.5rem; align-items:center; max-width:46rem; margin:.6rem auto 0; padding:0 1rem}
+#search{flex:1; min-width:0; font:inherit; font-size:1.05rem; padding:.6rem .9rem; border-radius:14px;
+  border:2px solid var(--line); background:var(--surface); color:var(--ink)}
+.iconbtn{flex:none; border:2px solid var(--line); background:var(--surface); color:var(--ink);
+  border-radius:14px; min-height:3rem; min-width:3rem; font-size:1.1rem; font-weight:800; cursor:pointer; padding:0 .7rem}
+.chips{display:flex; gap:.45rem; overflow-x:auto; padding:.7rem 1rem .3rem; max-width:46rem; margin:0 auto;
+  -webkit-overflow-scrolling:touch; scrollbar-width:thin}
+.chips a{flex:none; text-decoration:none; background:var(--surface); border:1px solid var(--line); color:var(--ink2);
+  border-radius:999px; padding:.4rem .85rem; font-weight:800; font-size:.95rem; white-space:nowrap}
+.chips a:active{background:var(--accent-soft)}
+.intro{background:var(--accent-soft); color:var(--accent); border-radius:16px; padding:.85rem 1rem; margin:1rem 0 .4rem; font-weight:700}
+.intro b{font-weight:900}
+section{margin-top:1.6rem; scroll-margin-top:7.5rem}
+.sec-head{display:flex; align-items:center; gap:.6rem; margin-bottom:.6rem}
+.sec-emoji{font-size:1.7rem}
+.sec-name{font-size:1.3rem; font-weight:900; line-height:1.15}
+.sec-name .zh{display:block; font-size:.92rem; font-weight:700; color:var(--ink2)}
+.cards{display:flex; flex-direction:column; gap:.5rem}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow);
+  padding:.7rem .85rem; display:flex; align-items:center; gap:.7rem}
+.card .txt{flex:1; min-width:0}
+.card .en{font-weight:800; font-size:1.08rem; line-height:1.35}
+.card .zh{color:var(--ink2); font-weight:700; font-size:.95rem; margin-top:.1em}
+body.nozh .card .zh{display:none}
+.hear{flex:none; width:2.8rem; height:2.8rem; border-radius:50%; border:none; cursor:pointer;
+  background:var(--accent-soft); color:var(--accent); font-size:1.15rem; display:flex; align-items:center; justify-content:center}
+.hear:active{transform:scale(.92)}
+.hear:disabled{opacity:.35; cursor:default}
+.noresults{text-align:center; color:var(--muted); font-weight:700; padding:2rem 1rem; display:none}
+#totop{position:fixed; right:1rem; bottom:calc(1rem + env(safe-area-inset-bottom,0px)); z-index:40;
+  width:3.2rem; height:3.2rem; border-radius:50%; border:none; cursor:pointer; background:var(--accent); color:var(--accent-ink);
+  font-size:1.3rem; box-shadow:var(--shadow); display:none}
+#totop.show{display:flex; align-items:center; justify-content:center}
+footer{margin-top:2.5rem; text-align:center; color:var(--muted); font-weight:700; font-size:.92rem}
+footer .heart{color:#c03d3d}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="titlerow">
+    <div class="logo" id="logo"></div>
+    <h1>Everyday English<span class="zh">日常英语 · 生活场景口语</span></h1>
+  </div>
+  <div class="tools">
+    <input id="search" type="search" placeholder="Search… 搜索（英文或中文）" autocomplete="off" aria-label="Search phrases">
+    <button class="iconbtn" id="zhBtn" title="Chinese on/off 中文开关">中</button>
+    <button class="iconbtn" id="bigBtn" title="Text size 字号">A+</button>
+  </div>
+  <nav class="chips" id="chips" aria-label="Jump to a topic"></nav>
+</header>
+
+<main class="wrap">
+  <div class="intro">👂 <b>Tip 小提示:</b> tap the <b>🔊</b> on any line to hear it. Type in the box to search in English or Chinese.
+    <span style="display:block;color:var(--ink2);font-weight:600;margin-top:.2em">点右边的 🔊 可以听发音；在搜索框里输入英文或中文可以查找。</span></div>
+  <div id="list"></div>
+  <div class="noresults" id="noresults">No matches — try another word.<br>没有找到——换个词试试。</div>
+  <footer>Made with <span class="heart">♥</span> for Mum · 用心为妈妈制作<br>Everyday English Phrasebook · 日常英语手册</footer>
+</main>
+<button id="totop" title="Back to top 回到顶部" aria-label="Back to top">↑</button>
+
+<script>
+"use strict";
+const LOGO=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="logo">
+<defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#23a56a"/><stop offset="1" stop-color="#136b43"/></linearGradient></defs>
+<rect width="512" height="512" rx="116" fill="url(#g1)"/>
+<circle cx="140" cy="186" r="78" fill="#c3cbcf"/><circle cx="372" cy="186" r="78" fill="#c3cbcf"/>
+<circle cx="140" cy="186" r="42" fill="#f0c3c9"/><circle cx="372" cy="186" r="42" fill="#f0c3c9"/>
+<circle cx="256" cy="300" r="148" fill="#dde3e6"/>
+<circle cx="176" cy="346" r="15" fill="#f0c3c9" opacity=".85"/><circle cx="336" cy="346" r="15" fill="#f0c3c9" opacity=".85"/>
+<circle cx="206" cy="270" r="15" fill="#2f3437"/><circle cx="306" cy="270" r="15" fill="#2f3437"/>
+<circle cx="211" cy="264" r="5" fill="#fff"/><circle cx="311" cy="264" r="5" fill="#fff"/>
+<ellipse cx="256" cy="330" rx="34" ry="46" fill="#384043"/><ellipse cx="245" cy="312" rx="9" ry="13" fill="#fff" opacity=".25"/>
+<path d="M224 392 Q256 414 288 392" fill="none" stroke="#384043" stroke-width="11" stroke-linecap="round"/>
+<rect x="300" y="46" width="180" height="122" rx="34" fill="#fff"/><path d="M352 158 L330 206 L398 166 Z" fill="#fff"/>
+<text x="390" y="134" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="76" font-weight="800" fill="#157347">Aa</text></svg>`;
+document.getElementById("logo").innerHTML=LOGO;
+(function(){var f=document.createElement("link");f.rel="icon";f.type="image/svg+xml";f.href="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(LOGO);document.head.appendChild(f);})();
+
+/* ===== DATA: scenario -> phrases [English, 中文] ===== */
+const DATA=[
+{id:"greet",emoji:"👋",name:"Greetings & Politeness",zh:"问候与礼貌",p:[
+["Hello!","你好！"],["Good morning.","早上好。"],["Good afternoon.","下午好。"],["Good evening.","晚上好。"],
+["How are you?","你好吗？"],["How are you going?","你好吗？（澳洲说法）"],["I'm well, thank you.","我很好，谢谢。"],
+["Not bad, thanks.","还不错，谢谢。"],["Nice to meet you.","很高兴见到你。"],["Please.","请。"],["Thank you.","谢谢。"],
+["Thank you very much.","非常感谢。"],["Thanks so much.","太感谢了。"],["You're welcome.","不客气。"],["No worries.","没关系；别客气。"],
+["Excuse me.","打扰一下。"],["I'm sorry.","对不起。"],["That's all right.","没关系。"],["Have a good day!","祝你今天愉快！"],
+["Goodbye.","再见。"],["See you later.","回头见。"],["See you tomorrow.","明天见。"],["Take care.","保重。"],["Cheers!","谢啦！（澳洲口语）"]]},
+
+{id:"small",emoji:"💬",name:"Small Talk & Weather",zh:"闲聊与天气",p:[
+["Lovely weather today!","今天天气真好！"],["It's a bit cold today.","今天有点冷。"],["It's very hot today.","今天很热。"],
+["It looks like rain.","好像要下雨了。"],["Do you think it will rain?","你觉得会下雨吗？"],["How was your weekend?","你周末过得怎么样？"],
+["Did you have a good weekend?","你周末过得好吗？"],["How's the family?","家里人都好吗？"],["How's your day going?","你今天过得怎么样？"],
+["Keeping busy?","最近忙吗？"],["Long time no see!","好久不见！"],["It's good to see you.","见到你真好。"],
+["Where are you from?","你是哪里人？"],["How long have you lived here?","你在这儿住多久了？"],
+["Do you live nearby?","你住在附近吗？"],["Have a lovely weekend!","周末愉快！"],["Enjoy the rest of your day!","祝你今天愉快！"],
+["Catch you later!","回头见！"],["Say hello to your family.","代我向你家人问好。"]]},
+
+{id:"dir",emoji:"🧭",name:"Asking for Directions",zh:"问路",p:[
+["Excuse me, how do I get to the station?","打扰一下，车站怎么走？"],["Where is the toilet, please?","请问洗手间在哪里？"],
+["Is it far from here?","离这里远吗？"],["Is it within walking distance?","走路能到吗？"],["How long does it take to walk?","走路要多久？"],
+["Can you show me on the map?","你能在地图上指给我看吗？"],["Turn left.","向左转。"],["Turn right.","向右转。"],
+["Go straight ahead.","一直往前走。"],["It's on your left.","在你的左边。"],["It's on your right.","在你的右边。"],
+["It's just around the corner.","就在拐角处。"],["It's next to the bank.","在银行旁边。"],["It's opposite the park.","在公园对面。"],
+["I think I'm lost.","我想我迷路了。"],["Am I going the right way?","我走对方向了吗？"],["Which way is the city centre?","市中心往哪边走？"],
+["Thanks for your help.","谢谢你的帮助。"]]},
+
+{id:"airport",emoji:"✈️",name:"At the Airport",zh:"在机场",p:[
+["Where do I check in?","在哪里办理登机？"],["Here is my passport.","这是我的护照。"],["I'd like a window seat, please.","请给我一个靠窗的座位。"],
+["I'd like an aisle seat, please.","请给我一个靠过道的座位。"],["How many bags can I check in?","我可以托运几件行李？"],
+["My bag is a little heavy.","我的行李有点重。"],["Which gate is my flight?","我的航班在哪个登机口？"],["What time does boarding start?","什么时候开始登机？"],
+["Is the flight on time?","航班准点吗？"],["Is the flight delayed?","航班延误了吗？"],["Where is the departure lounge?","候机室在哪里？"],
+["Where can I find a trolley?","哪里有行李推车？"],["I have nothing to declare.","我没有要申报的东西。"],["Where is baggage claim?","行李提取处在哪里？"],
+["I can't find my luggage.","我找不到我的行李。"],["Where is the taxi rank?","出租车站在哪里？"],["Excuse me, where is the exit?","请问出口在哪里？"]]},
+
+{id:"plane",emoji:"🛫",name:"On the Plane",zh:"在飞机上",p:[
+["Excuse me, this is my seat.","不好意思，这是我的座位。"],["Could you help me with my bag?","你能帮我拿一下行李吗？"],
+["May I have some water, please?","可以给我一杯水吗？"],["Could I have a blanket, please?","可以给我一条毯子吗？"],
+["What would you like to drink?","您想喝点什么？"],["Chicken or beef?","鸡肉还是牛肉？"],["I'll have the chicken, please.","我要鸡肉，谢谢。"],
+["Could I have a coffee?","可以来杯咖啡吗？"],["How do I turn on the light?","灯怎么开？"],["Could you please pass me a tissue?","能递给我一张纸巾吗？"],
+["I feel a bit unwell.","我有点不舒服。"],["When will we land?","我们什么时候降落？"],["Please fasten your seatbelt.","请系好安全带。"],
+["Where is the toilet?","洗手间在哪里？"],["Thank you for your help.","谢谢你的帮助。"]]},
+
+{id:"hotel",emoji:"🏨",name:"Hotel & Accommodation",zh:"酒店住宿",p:[
+["I have a reservation.","我有预订。"],["I'd like to check in, please.","我想办理入住。"],["My name is…","我叫……"],
+["Do you have any rooms available?","有空房间吗？"],["How much is it per night?","每晚多少钱？"],["Is breakfast included?","含早餐吗？"],
+["What time is check-out?","几点退房？"],["Could I have a wake-up call?","可以叫醒服务吗？"],["Is there free wifi?","有免费无线网吗？"],
+["The air conditioning isn't working.","空调坏了。"],["Could I have more towels, please?","可以多给几条毛巾吗？"],["The room is too cold.","房间太冷了。"],
+["Could I have a late check-out?","可以晚点退房吗？"],["Where is the lift?","电梯在哪里？"],["Can I leave my bags here?","我可以把行李寄存在这里吗？"],
+["I'd like to check out, please.","我想退房。"],["Could you call a taxi for me?","可以帮我叫一辆出租车吗？"]]},
+
+{id:"bus",emoji:"🚌",name:"Buses & Trains",zh:"公交与火车",p:[
+["Does this bus go to the city?","这趟公交去市区吗？"],["Which bus goes to the hospital?","哪趟公交去医院？"],
+["How much is the fare?","车费多少钱？"],["I need to top up my card.","我需要给卡充值。"],["Where do I tap on?","在哪里刷卡上车？"],
+["Which stop is the library?","图书馆是哪一站？"],["Could you tell me when to get off?","到站了能告诉我吗？"],
+["Is this seat taken?","这个座位有人吗？"],["Excuse me, this is my stop.","不好意思，我到站了。"],["When is the next train?","下一班火车什么时候？"],
+["Which platform is it?","在几号站台？"],["Is this the right platform for the city?","去市区是这个站台吗？"],
+["Does this train stop at Central?","这趟火车停中央站吗？"],["I think I missed my stop.","我好像坐过站了。"],["How often do the buses come?","公交多久来一趟？"]]},
+
+{id:"taxi",emoji:"🚕",name:"Taxi & Rideshare",zh:"出租车与网约车",p:[
+["Could you take me to this address, please?","请送我到这个地址。"],["How much will it cost, roughly?","大概多少钱？"],
+["Could you turn on the meter, please?","请打表好吗？"],["Is it far?","远吗？"],["Please take me to the airport.","请送我去机场。"],
+["Could you go a bit slower, please?","可以开慢一点吗？"],["I'm in a bit of a hurry.","我有点赶时间。"],
+["Could you stop here, please?","请在这里停一下。"],["Just here is fine, thanks.","就停这里，谢谢。"],["Can I pay by card?","可以刷卡吗？"],
+["Keep the change.","不用找零了。"],["Could I have a receipt, please?","可以给我一张收据吗？"],["Could you help me with my bags?","可以帮我拿一下行李吗？"],
+["Thank you for the ride.","谢谢你送我。"]]},
+
+{id:"rest",emoji:"🍽️",name:"At the Restaurant",zh:"在餐厅",p:[
+["A table for two, please.","两个人的桌子，谢谢。"],["Do you have a booking?","您有预订吗？"],["We'd like to book a table.","我们想订一张桌子。"],
+["Could I see the menu, please?","可以看看菜单吗？"],["What do you recommend?","你推荐什么？"],["What's today's special?","今天的特色菜是什么？"],
+["I'm ready to order.","我可以点餐了。"],["I'll have the fish, please.","我要鱼，谢谢。"],["Is this dish spicy?","这道菜辣吗？"],
+["I'm allergic to nuts.","我对坚果过敏。"],["Could I have it without onion?","可以不放洋葱吗？"],["Could we have some water, please?","可以给我们一些水吗？"],
+["This is delicious!","这个真好吃！"],["Could I have the bill, please?","可以结账吗？"],["Can we pay separately?","我们可以分开付吗？"],
+["Can I pay by card?","可以刷卡吗？"],["Could we get this to take away?","这个可以打包吗？"],["Thank you, that was lovely.","谢谢，很好吃。"]]},
+
+{id:"cafe",emoji:"☕",name:"At a Café",zh:"在咖啡馆",p:[
+["Can I have a flat white, please?","请来一杯澳式奶咖（flat white）。"],["A cup of tea, please.","请来一杯茶。"],
+["A cappuccino, please.","请来一杯卡布奇诺。"],["Small or large?","小杯还是大杯？"],["For here or takeaway?","在这里喝还是带走？"],
+["For here, thanks.","在这里喝，谢谢。"],["Could I get it with less sugar?","可以少放点糖吗？"],["Do you have any cake?","有蛋糕吗？"],
+["Could I see what pastries you have?","可以看看有什么点心吗？"],["Is this table free?","这张桌子有人吗？"],
+["Could I get some water, please?","可以给我点水吗？"],["That was lovely, thank you.","很好喝，谢谢。"],["Keep the change.","不用找零了。"]]},
+
+{id:"super",emoji:"🛒",name:"At the Supermarket",zh:"在超市",p:[
+["Excuse me, where is the milk?","请问牛奶在哪里？"],["Which aisle is the bread in?","面包在哪条过道？"],["Do you have any fresh fish?","有新鲜的鱼吗？"],
+["Is this on special?","这个在打折吗？"],["How much is this?","这个多少钱？"],["Are these ripe?","这些熟了吗？"],
+["Do you sell stamps here?","这里卖邮票吗？"],["I'll take two of these, please.","这个我要两个。"],["Where are the trolleys?","购物车在哪里？"],
+["Do I need a bag?","我需要袋子吗？"],["Could I get a bag, please?","可以给我一个袋子吗？"],["Where do I pay?","在哪里付钱？"],
+["Can I pay by card?","可以刷卡吗？"],["Could I have the receipt, please?","可以给我收据吗？"],["This one is out of date.","这个过期了。"],
+["Do you have any more out the back?","后面还有货吗？"]]},
+
+{id:"shop",emoji:"🛍️",name:"Shopping & Clothes",zh:"购物与衣服",p:[
+["I'm just looking, thanks.","我只是看看，谢谢。"],["How much is this?","这个多少钱？"],["Do you have this in a bigger size?","这个有大一号的吗？"],
+["Do you have this in blue?","这个有蓝色的吗？"],["Can I try this on?","我可以试穿吗？"],["Where are the fitting rooms?","试衣间在哪里？"],
+["It's a bit too tight.","有点紧。"],["It's a bit too big.","有点大。"],["It fits well.","很合身。"],["Is this on sale?","这个在打折吗？"],
+["Can I get a discount?","能便宜一点吗？"],["I'll take it.","我要了。"],["Can I pay by card?","可以刷卡吗？"],
+["Could I have a bag, please?","可以给我一个袋子吗？"],["Can I return this if it doesn't fit?","如果不合身可以退吗？"],
+["What's your return policy?","你们的退货政策是怎样的？"],["Could I have a receipt, please?","可以给我收据吗？"]]},
+
+{id:"bank",emoji:"🏦",name:"At the Bank",zh:"在银行",p:[
+["I'd like to open an account.","我想开一个账户。"],["I'd like to deposit some money.","我想存一些钱。"],["I'd like to withdraw some cash.","我想取一些现金。"],
+["Could I check my balance, please?","可以查一下余额吗？"],["I'd like to transfer some money.","我想转一笔钱。"],
+["My card isn't working.","我的卡用不了。"],["I've lost my card.","我的卡丢了。"],["I'd like to report a lost card.","我想挂失一张卡。"],
+["Could you help me fill in this form?","可以帮我填这张表格吗？"],["Where do I sign?","在哪里签名？"],
+["How long will the transfer take?","转账要多久？"],["Is there a fee?","有手续费吗？"],["Could I speak to someone, please?","可以找人帮忙吗？"],
+["I don't understand this charge.","我不明白这笔费用。"]]},
+
+{id:"post",emoji:"📮",name:"At the Post Office",zh:"在邮局",p:[
+["I'd like to send this letter.","我想寄这封信。"],["I'd like to post this parcel.","我想寄这个包裹。"],["How much is it to send this?","寄这个多少钱？"],
+["How long will it take to arrive?","多久能到？"],["I'd like it sent by express, please.","我想寄快递。"],["Two stamps, please.","请给我两张邮票。"],
+["Could I have a box for this?","可以给我一个箱子吗？"],["Is there anything fragile inside?","里面有易碎品吗？"],["It's fragile, please be careful.","是易碎品，请小心。"],
+["Could I get tracking, please?","可以加上快递追踪吗？"],["I'd like to collect a parcel.","我想取一个包裹。"],["Here is my ID.","这是我的身份证件。"],
+["Where do I sign?","在哪里签名？"]]},
+
+{id:"doctor",emoji:"🩺",name:"At the Doctor",zh:"看医生",p:[
+["I'd like to make an appointment.","我想预约。"],["I'm not feeling well.","我觉得不舒服。"],["I have a headache.","我头疼。"],
+["I have a sore throat.","我嗓子疼。"],["I have a cough.","我咳嗽。"],["I have a fever.","我发烧了。"],["I feel dizzy.","我头晕。"],
+["I feel tired all the time.","我总是觉得累。"],["My back hurts.","我后背疼。"],["It hurts here.","这里疼。"],
+["It started a few days ago.","几天前开始的。"],["I'm allergic to penicillin.","我对青霉素过敏。"],["I'm taking this medication.","我在吃这个药。"],
+["Do I need a prescription?","我需要处方吗？"],["Could you speak slowly, please?","可以说慢一点吗？"],["I need an interpreter.","我需要翻译。"],
+["How often should I take it?","我应该多久吃一次？"],["Do I need to come back?","我需要复诊吗？"]]},
+
+{id:"hosp",emoji:"🏥",name:"At the Hospital",zh:"在医院",p:[
+["I need to see a doctor.","我需要看医生。"],["Where is the emergency department?","急诊部在哪里？"],["My husband is unwell.","我丈夫不舒服。"],
+["He has chest pain.","他胸口疼。"],["She has trouble breathing.","她呼吸困难。"],["I've had a fall.","我摔倒了。"],
+["I've cut my hand.","我割伤了手。"],["How long is the wait?","要等多久？"],["Is it serious?","严重吗？"],
+["I need my medication.","我需要我的药。"],["What are the visiting hours?","探视时间是什么时候？"],["Which ward is she in?","她在哪个病房？"],
+["When can he go home?","他什么时候能出院？"],["Could you please call my daughter?","可以帮我给女儿打电话吗？"],["Thank you, doctor.","谢谢医生。"]]},
+
+{id:"pharm",emoji:"💊",name:"At the Pharmacy",zh:"在药店",p:[
+["I have a prescription to fill.","我有处方要配药。"],["Do I need a prescription for this?","这个需要处方吗？"],["What do you have for a cold?","有没有治感冒的药？"],
+["What do you have for a headache?","有没有治头疼的药？"],["Something for a cough, please.","请给我治咳嗽的药。"],["Is it safe to take with other medicine?","和别的药一起吃安全吗？"],
+["How often should I take it?","多久吃一次？"],["How many should I take?","一次吃几片？"],["Should I take it with food?","需要饭后吃吗？"],
+["Are there any side effects?","有副作用吗？"],["Is this suitable for older people?","这个适合老年人吗？"],["Do you have a cheaper option?","有便宜一点的吗？"],
+["Could you write down the dosage?","可以写下剂量吗？"]]},
+
+{id:"emer",emoji:"🚨",name:"Emergencies",zh:"紧急情况",p:[
+["Help!","救命！"],["I need help!","我需要帮助！"],["Call an ambulance!","叫救护车！"],["Call the police!","报警！"],
+["It's an emergency.","这是紧急情况。"],["Call 000.","拨打000（澳洲急救电话）。"],["There's been an accident.","出事故了。"],
+["Someone is hurt.","有人受伤了。"],["I can't breathe.","我喘不上气。"],["My chest hurts.","我胸口疼。"],
+["I've fallen and can't get up.","我摔倒了，起不来。"],["Please hurry.","请快点。"],["I don't feel safe.","我感觉不安全。"],
+["Where is the nearest hospital?","最近的医院在哪里？"],["Please call my family.","请给我家人打电话。"],["I need an interpreter.","我需要翻译。"]]},
+
+{id:"phone",emoji:"📞",name:"On the Phone",zh:"打电话",p:[
+["Hello, who's calling?","你好，哪位？"],["Hello, this is Mei speaking.","你好，我是美。"],["Can I speak to the doctor, please?","请问可以找医生吗？"],
+["Is this the right number for…?","请问这是……的电话吗？"],["Could you speak up, please?","可以大声一点吗？"],["Could you speak slowly, please?","可以说慢一点吗？"],
+["Sorry, I didn't catch that.","不好意思，我没听清。"],["Could you repeat that, please?","可以再说一遍吗？"],["Hold on a moment, please.","请稍等。"],
+["Can I call you back?","我可以回头打给你吗？"],["I'll call you back later.","我回头打给你。"],["The line is bad.","信号不好。"],
+["Sorry, wrong number.","不好意思，打错了。"],["Thanks for calling.","谢谢你打电话来。"],["Could you text me the details?","可以把详情发短信给我吗？"]]},
+
+{id:"appt",emoji:"📅",name:"Making Appointments",zh:"预约",p:[
+["I'd like to make an appointment.","我想预约。"],["Are you free on Monday?","星期一有空吗？"],["What times are available?","有哪些时间可以？"],
+["Do you have anything in the morning?","上午有没有空位？"],["Is there anything earlier?","有没有更早的？"],["What time suits you?","你什么时间方便？"],
+["Could we make it a bit later?","可以稍微晚一点吗？"],["I need to change my appointment.","我需要改约。"],["I need to cancel my appointment.","我需要取消预约。"],
+["Sorry, can we reschedule?","不好意思，可以改期吗？"],["I'll be there at ten.","我十点到。"],["See you then.","到时候见。"],
+["Thanks for fitting me in.","谢谢你给我安排时间。"]]},
+
+{id:"hair",emoji:"✂️",name:"At the Hairdresser",zh:"在理发店",p:[
+["I'd like a haircut, please.","我想理发。"],["Just a trim, please.","稍微修一下就好。"],["Not too short, please.","别剪太短。"],
+["A little shorter, please.","再短一点。"],["Could you take a bit off the top?","上面剪短一点好吗？"],["Leave the length, please.","长度不要动。"],
+["I'd like to colour my hair.","我想染发。"],["Could you cover the grey?","可以盖住白发吗？"],["Just a wash and blow-dry, please.","洗剪吹就好。"],
+["The water is a bit hot.","水有点烫。"],["That's perfect, thank you.","很好，谢谢。"],["How much do I owe you?","我该付多少钱？"]]},
+
+{id:"neigh",emoji:"🏘️",name:"Neighbours & Community",zh:"邻里与社区",p:[
+["Hello, I'm your new neighbour.","你好，我是你的新邻居。"],["Nice to meet you.","很高兴认识你。"],["Lovely garden you have.","你的花园真漂亮。"],
+["Could I borrow some sugar?","可以借点糖吗？"],["Would you like to come in for a cup of tea?","要不要进来喝杯茶？"],["Sorry if we were a bit noisy.","如果吵到你们了，不好意思。"],
+["Could you keep an eye on my place?","可以帮我看一下家吗？"],["Your parcel came to my house.","你的包裹送到我家了。"],["Is this your bin night?","今晚是你们倒垃圾吗？"],
+["Which bin goes out this week?","这周倒哪个垃圾桶？"],["Let me know if you need anything.","需要什么尽管说。"],["Have a good one!","祝你愉快！"]]},
+
+{id:"work",emoji:"💼",name:"At Work",zh:"在工作中",p:[
+["Good morning, everyone.","大家早上好。"],["How can I help?","有什么可以帮您的？"],["I'll get onto it right away.","我马上去办。"],
+["Could you explain that again?","可以再解释一遍吗？"],["I'm not sure, let me check.","我不确定，我查一下。"],["Could you give me a hand?","可以帮我一下吗？"],
+["I've finished the task.","我完成了任务。"],["Sorry I'm running late.","不好意思我要迟到了。"],["Could I take tomorrow off?","我明天可以请假吗？"],
+["I'm not feeling well, I need to go home.","我不舒服，需要回家。"],["What time do we start?","我们几点开始？"],["When is it due?","什么时候要交？"],
+["Thanks for your help today.","谢谢你今天的帮助。"],["Have a good night.","晚安，下班愉快。"]]},
+
+{id:"home",emoji:"🏠",name:"Renting & At Home",zh:"租房与在家",p:[
+["I'm looking for a place to rent.","我在找房子租。"],["How much is the rent?","房租多少钱？"],["Are bills included?","包水电费吗？"],
+["When can I move in?","我什么时候可以入住？"],["Is there a lease?","有租约吗？"],["The tap is leaking.","水龙头漏水。"],
+["The heater isn't working.","暖气坏了。"],["The toilet is blocked.","马桶堵了。"],["Could you send someone to fix it?","可以派人来修吗？"],
+["The power has gone out.","停电了。"],["There's no hot water.","没有热水。"],["Who do I call for repairs?","修东西该打给谁？"],
+["When is rubbish collection?","什么时候收垃圾？"],["Could I have the wifi password?","可以给我无线网密码吗？"]]},
+
+{id:"meet",emoji:"🤝",name:"Meeting People",zh:"结识他人",p:[
+["Nice to meet you.","很高兴见到你。"],["What's your name?","你叫什么名字？"],["My name is Mei.","我叫美。"],
+["Where are you from?","你是哪里人？"],["I'm from China.","我来自中国。"],["This is my husband.","这是我丈夫。"],
+["This is my daughter.","这是我女儿。"],["How do you do?","您好（初次见面）。"],["Pleased to meet you.","很荣幸认识你。"],
+["Let me introduce myself.","我来自我介绍一下。"],["Do you have children?","你有孩子吗？"],["How long have you been here?","你来这儿多久了？"],
+["It was lovely to meet you.","很高兴认识你。"],["Let's keep in touch.","保持联系。"],["See you around.","回头见。"]]},
+
+{id:"money",emoji:"💰",name:"Money, Numbers & Time",zh:"钱、数字与时间",p:[
+["How much is it?","多少钱？"],["That's too expensive.","太贵了。"],["Is that your best price?","这是最低价吗？"],
+["Can I pay by card?","可以刷卡吗？"],["Can I pay cash?","可以付现金吗？"],["Do you take cash?","你们收现金吗？"],
+["Could I have change for this?","可以帮我换零钱吗？"],["You gave me the wrong change.","你找错钱了。"],["What time is it?","现在几点？"],
+["It's half past three.","三点半。"],["It's a quarter to nine.","差一刻九点（八点四十五）。"],["What time do you open?","你们几点开门？"],
+["What time do you close?","你们几点关门？"],["Are you open on Sunday?","星期天营业吗？"],["See you at two o'clock.","两点见。"]]},
+
+{id:"feel",emoji:"❤️",name:"Feelings & Family",zh:"心情与家人",p:[
+["I'm happy.","我很开心。"],["I'm tired.","我累了。"],["I'm a bit worried.","我有点担心。"],["I miss my family.","我想家人了。"],
+["I'm proud of you.","我为你骄傲。"],["Don't worry.","别担心。"],["Everything will be okay.","一切都会好的。"],
+["I love you.","我爱你。"],["Thank you for everything.","谢谢你做的一切。"],["I'm here for you.","有我在。"],
+["How is your mother?","你妈妈怎么样？"],["Give my love to the family.","代我问候家人。"],["I'll call you tonight.","我今晚给你打电话。"],
+["Take care of yourself.","照顾好自己。"],["I'm so glad to see you.","见到你我太高兴了。"]]},
+
+{id:"help",emoji:"🆘",name:"Asking for Help",zh:"寻求帮助",p:[
+["Could you help me, please?","请问您能帮帮我吗？"],["I don't understand.","我不明白。"],["Could you say that again?","可以再说一遍吗？"],
+["Could you speak slowly, please?","请说慢一点好吗？"],["Could you write it down, please?","可以写下来吗？"],["Do you speak Chinese?","你会说中文吗？"],
+["I need an interpreter.","我需要翻译。"],["I'm a little lost.","我有点迷路了。"],["Can you point me in the right direction?","能给我指个方向吗？"],
+["Could you show me how?","可以教我怎么做吗？"],["What does this mean?","这是什么意思？"],["How do you say this in English?","这个用英语怎么说？"],
+["Is this the right way?","这条路对吗？"],["Thank you so much for your help.","非常感谢你的帮助。"]]}
+];
+
+/* ===== build the page ===== */
+const list=document.getElementById("list"), chips=document.getElementById("chips");
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+let html="", chipHtml="";
+DATA.forEach(sec=>{
+  chipHtml+=`<a href="#${sec.id}">${sec.emoji} ${esc(sec.name)}</a>`;
+  html+=`<section id="${sec.id}">
+    <div class="sec-head"><span class="sec-emoji">${sec.emoji}</span>
+      <div class="sec-name">${esc(sec.name)}<span class="zh">${esc(sec.zh)}</span></div></div>
+    <div class="cards">${sec.p.map(([en,zh])=>`
+      <div class="card" data-s="${esc((en+' '+zh).toLowerCase())}">
+        <div class="txt"><div class="en">${esc(en)}</div><div class="zh">${esc(zh)}</div></div>
+        <button class="hear" data-say="${esc(en)}" aria-label="Hear it 听发音">🔊</button>
+      </div>`).join("")}</div>
+  </section>`;
+});
+chips.innerHTML=chipHtml;
+list.innerHTML=html;
+
+/* ===== speech ===== */
+const synth=window.speechSynthesis||null;
+let VOICE=null,tries=0,curU=null;
+function pickVoice(){ if(!synth)return null; const vs=synth.getVoices(); if(!vs.length)return null;
+  const en=vs.filter(v=>/^en[-_]/i.test(v.lang)); for(const p of ["en-AU","en-GB","en-US"]){const h=en.find(v=>v.lang.replace("_","-").startsWith(p)); if(h)return h;} return en[0]||null; }
+if(synth&&synth.addEventListener)synth.addEventListener("voiceschanged",()=>{VOICE=pickVoice();});
+function say(text){ if(!synth||!text)return; try{ synth.cancel();
+  if(!VOICE&&tries<20){VOICE=pickVoice();tries++;}
+  const u=new SpeechSynthesisUtterance(text.replace(/—/g,", ")); u.lang=VOICE?VOICE.lang:"en-AU"; if(VOICE)u.voice=VOICE; u.rate=.9; u.pitch=1;
+  curU=u; u.onend=u.onerror=()=>{if(curU===u)curU=null;};
+  try{if(synth.paused)synth.resume();}catch(e){} synth.speak(u);
+}catch(e){} }
+if(!synth){document.querySelectorAll(".hear").forEach(b=>{b.disabled=true;});}
+document.addEventListener("click",e=>{const b=e.target.closest(".hear"); if(b&&b.dataset.say)say(b.dataset.say);});
+
+/* ===== search filter ===== */
+const search=document.getElementById("search"), noresults=document.getElementById("noresults");
+search.addEventListener("input",()=>{
+  const q=search.value.trim().toLowerCase(); let any=false;
+  document.querySelectorAll("section").forEach(sec=>{
+    let shown=0;
+    sec.querySelectorAll(".card").forEach(c=>{ const hit=!q||c.dataset.s.indexOf(q)>=0; c.hidden=!hit; if(hit)shown++; });
+    sec.hidden=shown===0; if(shown)any=true;
+  });
+  noresults.style.display=any?"none":"block";
+});
+
+/* ===== toggles ===== */
+function load(k,d){try{const v=localStorage.getItem(k);return v==null?d:v==="1";}catch(e){return d;}}
+function store(k,v){try{localStorage.setItem(k,v?"1":"0");}catch(e){}}
+let showZh=load("pb.zh",true), big=load("pb.big",false);
+function apply(){ document.body.classList.toggle("nozh",!showZh); document.body.classList.toggle("big",big);
+  document.getElementById("zhBtn").style.opacity=showZh?"1":".45";
+  document.getElementById("bigBtn").textContent=big?"A−":"A+"; }
+apply();
+document.getElementById("zhBtn").addEventListener("click",()=>{showZh=!showZh;store("pb.zh",showZh);apply();});
+document.getElementById("bigBtn").addEventListener("click",()=>{big=!big;store("pb.big",big);apply();});
+
+/* ===== smooth jump + back to top ===== */
+chips.addEventListener("click",e=>{const a=e.target.closest("a"); if(!a)return; e.preventDefault();
+  const el=document.querySelector(a.getAttribute("href")); if(el)el.scrollIntoView({behavior:"smooth",block:"start"});});
+const totop=document.getElementById("totop");
+addEventListener("scroll",()=>{totop.classList.toggle("show",scrollY>600);},{passive:true});
+totop.addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}));
+</script>
+</body>
+</html>
