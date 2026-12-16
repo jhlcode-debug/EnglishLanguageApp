@@ -1163,13 +1163,37 @@ function nextUnit(){
 /* ---------- audio: speech + feedback sounds ---------- */
 const synth=window.speechSynthesis||null;
 let VOICE=null,voiceTried=0;
+/* Score voices so we prefer natural/neural ones (Enhanced, Premium, Siri, Google) over the robotic "compact" defaults. */
+function voiceScore(v){
+  const n=((v.name||"")+" "+(v.voiceURI||"")).toLowerCase();
+  const lang=(v.lang||"").replace("_","-").toLowerCase();
+  let s=0;
+  if(lang.indexOf("en-au")===0)s+=40; else if(lang.indexOf("en-gb")===0)s+=30; else if(lang.indexOf("en-us")===0)s+=22; else if(lang.indexOf("en")===0)s+=12;
+  if(/siri/.test(n))s+=34;
+  if(/premium|enhanced|neural|natural/.test(n))s+=28;
+  if(/google/.test(n))s+=18;
+  if(/\b(karen|matilda|catherine|serena|stephanie|fiona|moira|tessa|kate|arthur|daniel|oliver|aaron|nicky)\b/.test(n))s+=6;
+  if(/compact/.test(n))s-=24;
+  if(/eloquence|espeak|pico|flite/.test(n))s-=22;
+  if(v.localService)s+=2;
+  return s;
+}
+function allEnVoices(){ if(!synth)return []; return (synth.getVoices()||[]).filter(v=>/^en[-_]/i.test(v.lang)||v.lang==="en"); }
+function savedVoiceURI(){ try{return localStorage.getItem("mde.voice")||"";}catch(e){return "";} }
 function pickVoice(){
   if(!synth)return null;
   const vs=synth.getVoices(); if(!vs.length)return null;
-  const en=vs.filter(v=>/^en[-_]/i.test(v.lang)||v.lang==="en");
-  const pref=["en-AU","en-GB","en-US"];
-  for(const p of pref){const hit=en.find(v=>v.lang.replace("_","-").startsWith(p)); if(hit)return hit;}
-  return en[0]||null;
+  const pref=savedVoiceURI();
+  if(pref){const hit=vs.find(v=>v.voiceURI===pref); if(hit)return hit;}
+  const en=allEnVoices(); if(!en.length)return null;
+  return en.slice().sort((a,b)=>voiceScore(b)-voiceScore(a))[0];
+}
+function voiceOptions(){
+  const en=allEnVoices().slice().sort((a,b)=>voiceScore(b)-voiceScore(a));
+  const cur=savedVoiceURI();
+  let html='<option value="">'+(S.set.zh?"自动（最自然，推荐）":"Auto (best — recommended)")+'</option>';
+  en.forEach(v=>{ html+=`<option value="${esc(v.voiceURI)}"${v.voiceURI===cur?" selected":""}>${esc(v.name+" · "+v.lang)}</option>`; });
+  return html;
 }
 if(synth)synth.addEventListener?.("voiceschanged",()=>{VOICE=pickVoice();});
 let curUtter=null;
@@ -2184,6 +2208,15 @@ function rSettings(){
       </div>
       <hr class="divider">
       <div class="set-group">
+        <div class="set-label">🗣️ ${T("Voice","朗读声音")}</div>
+        <div class="row">
+          <select id="voiceSel" aria-label="Voice 声音" style="flex:1;min-width:0;font:inherit;font-size:1rem;padding:.6rem .6rem;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink)">${voiceOptions()}</select>
+          <button class="btn btn-soft" data-a="voicetest" style="flex:none">🔊 ${T("Test","试听")}</button>
+        </div>
+        <div class="set-help">${T("For a natural, native voice on iPhone: open Settings ▸ Accessibility ▸ Spoken Content ▸ Voices ▸ English, download an Australian or British voice marked “Enhanced” or “Premium”, then choose it here.","想要自然的真人发音（iPhone）：打开 设置 ▸ 辅助功能 ▸ 朗读内容 ▸ 嗓音 ▸ 英语，下载一个标有“增强/高级 (Enhanced/Premium)”的澳大利亚或英式嗓音，然后在这里选择它。")}</div>
+      </div>
+      <hr class="divider">
+      <div class="set-group">
         <div class="set-label">🎤 ${T("Speaking practice","跟读练习")}</div>
         ${chips("set:mic",S.set.mic,[{v:1,l:"On <span class='zh'>开</span>"},{v:0,l:"Off <span class='zh'>关</span>"}])}
         <div class="set-help">${T("After hearing a word, say it — the app checks it was understood. Uses the phone's microphone.","听完单词后跟读，App 会判断是否说清楚了。需要使用手机麦克风。")}</div>
@@ -2301,6 +2334,7 @@ document.addEventListener("click",e=>{
       if(k==="goal")S.set.goal=+v;
       if(k==="level")S.set.level=v;
       save(); render(); break;}
+    case "voicetest": VOICE=pickVoice(); speak("Hello! This is how I sound. Let's learn English together.",S.set.rate); break;
     case "reset":
       if(arg==="ask"){UI.confirmReset=1; render();}
       if(arg==="no"){UI.confirmReset=0; render();}
@@ -2324,6 +2358,11 @@ document.addEventListener("change",e=>{
   if(e.target.id==="remind-time"){
     S.set.remind=e.target.value||"09:00"; S.set.remindSet=1; save();
     if(UI.screen==="settings")render();
+  }
+  if(e.target.id==="voiceSel"){
+    try{ if(e.target.value) localStorage.setItem("mde.voice",e.target.value); else localStorage.removeItem("mde.voice"); }catch(err){}
+    VOICE=pickVoice();
+    speak("Hello! This is how I sound. Let's learn English together.",S.set.rate);
   }
 });
 document.addEventListener("click",e=>{

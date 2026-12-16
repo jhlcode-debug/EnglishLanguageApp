@@ -294,8 +294,15 @@ function applyFlags(){document.body.classList.toggle("nozh",!showZh);document.bo
 /* ===== speech ===== */
 const synth=window.speechSynthesis||null;
 let VOICE=null,tries=0,curU=null;
+function voiceScore(v){ const n=((v.name||"")+" "+(v.voiceURI||"")).toLowerCase(), lang=(v.lang||"").replace("_","-").toLowerCase(); let s=0;
+  if(lang.indexOf("en-au")===0)s+=40; else if(lang.indexOf("en-gb")===0)s+=30; else if(lang.indexOf("en-us")===0)s+=22; else if(lang.indexOf("en")===0)s+=12;
+  if(/siri/.test(n))s+=34; if(/premium|enhanced|neural|natural/.test(n))s+=28; if(/google/.test(n))s+=18;
+  if(/\b(karen|matilda|catherine|serena|stephanie|fiona|moira|tessa|kate|arthur|daniel|oliver|aaron|nicky)\b/.test(n))s+=6;
+  if(/compact/.test(n))s-=24; if(/eloquence|espeak|pico|flite/.test(n))s-=22; if(v.localService)s+=2; return s; }
 function pickVoice(){ if(!synth)return null; const vs=synth.getVoices(); if(!vs.length)return null;
-  const en=vs.filter(v=>/^en[-_]/i.test(v.lang)); for(const p of ["en-AU","en-GB","en-US"]){const h=en.find(v=>v.lang.replace("_","-").startsWith(p)); if(h)return h;} return en[0]||null; }
+  let pref=""; try{pref=localStorage.getItem("mde.voice")||"";}catch(e){} if(pref){const h=vs.find(v=>v.voiceURI===pref); if(h)return h;}
+  const en=vs.filter(v=>/^en[-_]/i.test(v.lang)||v.lang==="en"); if(!en.length)return null;
+  return en.slice().sort((a,b)=>voiceScore(b)-voiceScore(a))[0]; }
 if(synth&&synth.addEventListener)synth.addEventListener("voiceschanged",()=>{VOICE=pickVoice();});
 function say(text,rate){ if(!synth||!text)return; try{ synth.cancel();
   if(!VOICE&&tries<20){VOICE=pickVoice();tries++;}
