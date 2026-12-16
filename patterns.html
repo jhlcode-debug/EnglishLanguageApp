@@ -355,6 +355,7 @@ function rHome(){
   const lastLesson=last?PAT.find(p=>p.id===last):null;
   const showCont=lastLesson && dn<total;
   return `
+  <div class="topbar"><a class="backbtn" href="index.html" style="text-decoration:none">‹ ${t("Back","返回")}</a></div>
   <header>
     <div class="logo">${LOGO}</div>
     <div style="flex:1;min-width:0"><h1>Step by Step<span class="zh">一步一步学英语</span></h1></div>

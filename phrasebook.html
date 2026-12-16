@@ -47,6 +47,10 @@ h1 .zh{display:block; font-size:.9rem; font-weight:700; color:var(--ink2)}
   border:2px solid var(--line); background:var(--surface); color:var(--ink)}
 .iconbtn{flex:none; border:2px solid var(--line); background:var(--surface); color:var(--ink);
   border-radius:14px; min-height:3rem; min-width:3rem; font-size:1.1rem; font-weight:800; cursor:pointer; padding:0 .7rem}
+.backlink{flex:none; display:flex; align-items:center; gap:.15rem; text-decoration:none; background:var(--surface);
+  border:1px solid var(--line); color:var(--ink2); border-radius:999px; padding:.45rem .8rem; font-weight:800;
+  font-size:1rem; min-height:2.8rem; white-space:nowrap}
+.backlink:active{background:var(--accent-soft)}
 .chips{display:flex; gap:.45rem; overflow-x:auto; padding:.7rem 1rem .3rem; max-width:46rem; margin:0 auto;
   -webkit-overflow-scrolling:touch; scrollbar-width:thin}
 .chips a{flex:none; text-decoration:none; background:var(--surface); border:1px solid var(--line); color:var(--ink2);
@@ -83,6 +87,7 @@ footer .heart{color:#c03d3d}
 <body>
 <header>
   <div class="titlerow">
+    <a class="backlink" href="index.html" aria-label="Back to app 返回">‹ 返回</a>
     <div class="logo" id="logo"></div>
     <h1>Everyday English<span class="zh">日常英语 · 生活场景口语</span></h1>
   </div>
