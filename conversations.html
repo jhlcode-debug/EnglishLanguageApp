@@ -159,7 +159,18 @@ const SCEN=[
   ["t","That's four fifty. Anything else?","一共四块五。还要别的吗？"],
   ["y","No, that's all. Thank you.","不用了，就这些，谢谢。"],
   ["t","No worries, I'll bring it over.","没问题，我给您端过来。"],
-  ["y","Thank you!","谢谢！"]]}]},
+  ["y","Thank you!","谢谢！"]]},
+ {title:"Ordering cake and paying",zh:"点蛋糕、付款",turns:[
+  ["t","Hi again! Would you like anything to eat?","你好！想吃点什么吗？"],
+  ["y","Yes, what cakes do you have today?","有的，今天有什么蛋糕？"],
+  ["t","We've got carrot cake and banana bread.","有胡萝卜蛋糕和香蕉面包。"],
+  ["y","I'll have a slice of banana bread, please.","请来一块香蕉面包。"],
+  ["t","Would you like it warmed up?","要加热吗？"],
+  ["y","Yes, please. And a cup of tea.","好的，谢谢。再来一杯茶。"],
+  ["t","That's eight dollars altogether.","一共八块。"],
+  ["y","Can I pay by card?","可以刷卡吗？"],
+  ["t","Of course. Just tap there.","当然，在那里刷一下。"],
+  ["y","Thank you very much.","非常感谢。"]]}]},
 
 {id:"rest",em:"🍽️",name:"At a Restaurant",zh:"在餐厅",convos:[
  {title:"Ordering a meal",zh:"点餐",turns:[
@@ -172,7 +183,18 @@ const SCEN=[
   ["t","Would you like anything to drink?","要喝点什么吗？"],
   ["y","Just some water, thank you.","喝点水就好，谢谢。"],
   ["t","No problem. It won't be long.","没问题，很快就好。"],
-  ["y","Thank you very much.","非常感谢。"]]}]},
+  ["y","Thank you very much.","非常感谢。"]]},
+ {title:"Asking for the bill",zh:"结账买单",turns:[
+  ["y","Excuse me, could we have the bill, please?","打扰一下，可以结账吗？"],
+  ["t","Of course. I'll bring it right over.","当然，我马上拿过来。"],
+  ["y","Thank you. Can we pay separately?","谢谢。可以分开付吗？"],
+  ["t","No problem. Was everything okay?","没问题。都还满意吗？"],
+  ["y","Yes, it was delicious.","满意，很好吃。"],
+  ["t","Wonderful. Here's your bill.","太好了，这是您的账单。"],
+  ["y","Can I pay by card?","可以刷卡吗？"],
+  ["t","Yes, just tap when you're ready.","可以，好了刷一下就行。"],
+  ["y","Here you are. Keep the change.","给你，不用找了。"],
+  ["t","Thank you. Have a lovely evening!","谢谢，祝您晚上愉快！"]]}]},
 
 {id:"super",em:"🛒",name:"At the Supermarket",zh:"在超市",convos:[
  {title:"Finding something and paying",zh:"找东西、付款",turns:[
@@ -185,7 +207,18 @@ const SCEN=[
   ["y","Do you take card?","可以刷卡吗？"],
   ["t","Yes, card is fine. That's five dollars.","可以刷卡，一共五块。"],
   ["y","Here you are. Could I have a bag?","给你。可以给我一个袋子吗？"],
-  ["t","Of course. Have a lovely day!","当然，祝您愉快！"]]}]},
+  ["t","Of course. Have a lovely day!","当然，祝您愉快！"]]},
+ {title:"At the checkout",zh:"结账时",turns:[
+  ["t","Hi, did you find everything okay?","你好，都找到了吗？"],
+  ["y","Almost. You were out of eggs.","差不多，就是鸡蛋卖完了。"],
+  ["t","Sorry about that. More come in tomorrow.","不好意思，明天还会到货。"],
+  ["y","No worries. I'll come back then.","没关系，我到时候再来。"],
+  ["t","Would you like a bag?","需要袋子吗？"],
+  ["y","Yes, two bags, please.","要两个，谢谢。"],
+  ["t","That's twenty-two dollars.","一共二十二块。"],
+  ["y","Can I use this voucher?","可以用这张优惠券吗？"],
+  ["t","Yes, that brings it to twenty.","可以，这样是二十块。"],
+  ["y","Perfect. Thank you!","太好了，谢谢！"]]}]},
 
 {id:"doctor",em:"🩺",name:"At the Doctor",zh:"看医生",convos:[
  {title:"Telling the doctor how you feel",zh:"告诉医生哪里不舒服",turns:[
@@ -198,7 +231,18 @@ const SCEN=[
   ["t","Let me have a look. Open wide, please.","我看一下，请张大嘴。"],
   ["y","Is it serious, doctor?","医生，严重吗？"],
   ["t","No, it's just a cold. Get plenty of rest.","不严重，就是感冒，多休息。"],
-  ["y","Thank you, doctor.","谢谢医生。"]]}]},
+  ["y","Thank you, doctor.","谢谢医生。"]]},
+ {title:"A repeat prescription",zh:"开续方",turns:[
+  ["t","Hello again. What can I do for you today?","你好，今天有什么需要？"],
+  ["y","I've run out of my blood pressure tablets.","我的降压药吃完了。"],
+  ["t","I see. Any problems with them?","好的。吃了有什么不舒服吗？"],
+  ["y","No, they've been fine.","没有，一直挺好的。"],
+  ["t","Good. I'll write you a repeat prescription.","好，我给您开个续方。"],
+  ["y","Thank you. How often do I take them?","谢谢。一天吃几次？"],
+  ["t","One a day, in the morning.","一天一次，早上吃。"],
+  ["y","Should I come back for a check-up?","需要来复诊吗？"],
+  ["t","Yes, in three months, please.","需要，三个月后再来。"],
+  ["y","Alright. Thank you, doctor.","好的，谢谢医生。"]]}]},
 
 {id:"pharm",em:"💊",name:"At the Pharmacy",zh:"在药店",convos:[
  {title:"Getting some medicine",zh:"买药",turns:[
@@ -211,7 +255,18 @@ const SCEN=[
   ["t","Yes, after meals is best.","对，饭后吃最好。"],
   ["y","Are there any side effects?","有副作用吗？"],
   ["t","It may make you a little sleepy.","可能会让您有点犯困。"],
-  ["y","Thank you for your help.","谢谢你的帮助。"]]}]},
+  ["y","Thank you for your help.","谢谢你的帮助。"]]},
+ {title:"Collecting a prescription",zh:"取处方药",turns:[
+  ["y","Hello, I'm here to pick up a prescription.","你好，我来取处方药。"],
+  ["t","Sure. What's your name, please?","好的，请问您贵姓？"],
+  ["y","It's Mei Lin.","我叫林美。"],
+  ["t","One moment… Yes, here it is.","稍等……有了，在这里。"],
+  ["y","How much do I owe you?","多少钱？"],
+  ["t","That's seven dollars, thanks.","七块，谢谢。"],
+  ["y","Do I take this before or after food?","这个饭前还是饭后吃？"],
+  ["t","After food, twice a day.","饭后吃，一天两次。"],
+  ["y","Thank you for explaining.","谢谢你的说明。"],
+  ["t","You're welcome. Feel better soon!","不客气，祝您早日康复！"]]}]},
 
 {id:"clothes",em:"🛍️",name:"Shopping for Clothes",zh:"买衣服",convos:[
  {title:"Trying something on",zh:"试穿",turns:[
@@ -224,7 +279,18 @@ const SCEN=[
   ["t","Of course. The fitting room is just there.","当然，试衣间就在那边。"],
   ["y","It fits well. How much is it?","很合身。多少钱？"],
   ["t","It's thirty dollars, on sale.","三十块，打折价。"],
-  ["y","I'll take it. Thank you.","我要了，谢谢。"]]}]},
+  ["y","I'll take it. Thank you.","我要了，谢谢。"]]},
+ {title:"Returning something",zh:"退换衣服",turns:[
+  ["y","Hi, I'd like to return this top, please.","你好，我想退这件上衣。"],
+  ["t","No problem. Is something wrong with it?","没问题。有什么问题吗？"],
+  ["y","It's a bit too small for me.","对我来说有点小。"],
+  ["t","Do you have the receipt?","有收据吗？"],
+  ["y","Yes, here it is.","有，在这里。"],
+  ["t","Would you like a refund or another size?","您要退款还是换个尺码？"],
+  ["y","A larger size, if you have one.","有的话，换大一号。"],
+  ["t","Let me check… Yes, here's a large.","我看看……有，这是大号。"],
+  ["y","Thank you. That's perfect.","谢谢，正好。"],
+  ["t","You're welcome. Have a good day!","不客气，祝您愉快！"]]}]},
 
 {id:"bus",em:"🚌",name:"On the Bus",zh:"坐公交",convos:[
  {title:"Asking the driver",zh:"问司机",turns:[
@@ -237,7 +303,18 @@ const SCEN=[
   ["y","Thank you so much.","太感谢了。"],
   ["t","No worries. Take a seat.","没事，请坐。"],
   ["y","Is this seat free?","这个座位有人吗？"],
-  ["t","Yes, go ahead.","没有，您坐吧。"]]}]},
+  ["t","Yes, go ahead.","没有，您坐吧。"]]},
+ {title:"Topping up your card",zh:"给交通卡充值",turns:[
+  ["y","Excuse me, my card is empty. Can I pay cash?","打扰一下，我的卡没钱了，可以付现金吗？"],
+  ["t","Sorry, we don't take cash on board.","抱歉，车上不收现金。"],
+  ["y","Oh. Where can I top up my card?","哦，在哪里可以充值？"],
+  ["t","At the shop just near the stop.","就在车站旁边的小店。"],
+  ["y","Can I still catch this bus?","我还能赶上这趟车吗？"],
+  ["t","Top up quickly and I'll wait a moment.","快去充值，我等您一下。"],
+  ["y","You're very kind, thank you.","您真好，谢谢。"],
+  ["t","No worries. Take your time.","没事，不急。"],
+  ["y","All done. Thank you for waiting.","好了，谢谢您等我。"],
+  ["t","No problem. Hop on.","没问题，上车吧。"]]}]},
 
 {id:"taxi",em:"🚕",name:"In a Taxi",zh:"坐出租车",convos:[
  {title:"Telling the driver where to go",zh:"告诉司机去哪里",turns:[
@@ -250,7 +327,18 @@ const SCEN=[
   ["t","Of course. Just let me know when to stop.","当然，到了告诉我。"],
   ["y","Just here is fine, thank you.","停这里就好，谢谢。"],
   ["t","That's twenty dollars.","一共二十块。"],
-  ["y","Here you are. Keep the change.","给你，不用找了。"]]}]},
+  ["y","Here you are. Keep the change.","给你，不用找了。"]]},
+ {title:"Booking a taxi by phone",zh:"电话叫车",turns:[
+  ["t","Hello, taxi service. Where would you like to go?","您好，出租车服务。您要去哪里？"],
+  ["y","Hello, I need a taxi to the airport, please.","你好，我要一辆去机场的出租车。"],
+  ["t","Certainly. What's your address?","好的，您的地址是？"],
+  ["y","It's twelve Green Street.","绿街十二号。"],
+  ["t","And what time do you need it?","您几点需要？"],
+  ["y","At eight o'clock tomorrow morning.","明天早上八点。"],
+  ["t","No problem. Can I have your name?","没问题。请问您的名字？"],
+  ["y","Mei Lin. How much will it cost?","林美。大概多少钱？"],
+  ["t","About forty dollars. The car will be there at eight.","大约四十块，车八点到。"],
+  ["y","Thank you very much.","非常感谢。"]]}]},
 
 {id:"neigh",em:"🏘️",name:"Meeting a Neighbour",zh:"遇到邻居",convos:[
  {title:"A friendly chat",zh:"友好闲聊",turns:[
@@ -263,7 +351,18 @@ const SCEN=[
   ["t","Your garden is looking lovely, by the way.","对了，你的花园真漂亮。"],
   ["y","Thank you! I enjoy looking after it.","谢谢！我喜欢打理它。"],
   ["t","Well, have a good one!","那，祝你愉快！"],
-  ["y","You too! See you around.","你也是！回头见。"]]}]},
+  ["y","You too! See you around.","你也是！回头见。"]]},
+ {title:"Asking a small favour",zh:"请邻居帮忙",turns:[
+  ["y","Hi, sorry to bother you. Could I ask a favour?","你好，不好意思打扰，能帮个忙吗？"],
+  ["t","Of course! What do you need?","当然！需要什么？"],
+  ["y","We're away next week. Could you water my plants?","我们下周出门，能帮我浇浇花吗？"],
+  ["t","Happy to. How often?","乐意帮忙。多久浇一次？"],
+  ["y","Just once, on Wednesday.","就浇一次，周三。"],
+  ["t","No problem at all.","完全没问题。"],
+  ["y","Thank you so much. Here's a spare key.","太感谢了，这是备用钥匙。"],
+  ["t","Don't worry, I'll look after it.","别担心，我会照看好的。"],
+  ["y","You're a wonderful neighbour.","你真是个好邻居。"],
+  ["t","Anytime! Have a lovely trip.","随时帮忙！祝你旅途愉快。"]]}]},
 
 {id:"phone",em:"📞",name:"On the Phone",zh:"打电话",convos:[
  {title:"Making an appointment",zh:"预约",turns:[
@@ -276,7 +375,18 @@ const SCEN=[
   ["t","Ten o'clock Monday is fine. Your name?","星期一十点可以。您贵姓？"],
   ["y","My name is Mei Lin.","我叫林美。"],
   ["t","Great, see you Monday at ten.","好的，星期一十点见。"],
-  ["y","Thank you. Goodbye.","谢谢，再见。"]]}]},
+  ["y","Thank you. Goodbye.","谢谢，再见。"]]},
+ {title:"Calling about a bill",zh:"打电话问账单",turns:[
+  ["t","Hello, City Power. How can I help?","您好，城市电力。有什么可以帮您？"],
+  ["y","Hello, I have a question about my bill.","你好，我想问一下我的账单。"],
+  ["t","Sure. Can I have your account number?","好的，请告诉我您的账户号码。"],
+  ["y","Yes, it's at the top of the page.","好，就在页面最上面。"],
+  ["t","Thank you. What's the question?","谢谢。您想问什么？"],
+  ["y","My bill seems higher than usual.","我的账单好像比平时高。"],
+  ["t","Let me check… It was a cold month.","我帮您查一下……这个月比较冷。"],
+  ["y","Ah, I used more heating.","啊，我用了更多暖气。"],
+  ["t","That's likely it. Would you like to pay in instalments?","应该是这个原因。您想分期付款吗？"],
+  ["y","Yes, please. Thank you for your help.","好的，谢谢你的帮助。"]]}]},
 
 {id:"hair",em:"✂️",name:"At the Hairdresser",zh:"理发店",convos:[
  {title:"Asking for a haircut",zh:"理发",turns:[
@@ -289,7 +399,18 @@ const SCEN=[
   ["t","Is the water temperature okay?","水温可以吗？"],
   ["y","It's a bit hot, could you cool it down?","有点烫，能调凉一点吗？"],
   ["t","There you go. How's that?","好了，这样可以吗？"],
-  ["y","That's perfect, thank you.","很好，谢谢。"]]}]},
+  ["y","That's perfect, thank you.","很好，谢谢。"]]},
+ {title:"Booking by phone",zh:"电话预约理发",turns:[
+  ["t","Good morning, Style Salon.","早上好，造型沙龙。"],
+  ["y","Hello, I'd like to book a haircut.","你好，我想预约理发。"],
+  ["t","Of course. When suits you?","好的，您什么时候方便？"],
+  ["y","Do you have anything on Friday?","周五有空位吗？"],
+  ["t","Yes, two o'clock is free.","有，两点有空。"],
+  ["y","Two o'clock is perfect.","两点正好。"],
+  ["t","Can I have your name?","请问您的名字？"],
+  ["y","Mei. Just a trim, please.","美。就修一下。"],
+  ["t","Lovely. See you Friday at two.","好的，周五两点见。"],
+  ["y","Thank you. Goodbye.","谢谢，再见。"]]}]},
 
 {id:"bank",em:"🏦",name:"At the Bank",zh:"在银行",convos:[
  {title:"A simple transaction",zh:"办理业务",turns:[
@@ -302,7 +423,18 @@ const SCEN=[
   ["t","Thank you. How would you like the notes?","谢谢。您要什么面额的？"],
   ["y","Could I have some smaller notes?","可以给我一些小面额的吗？"],
   ["t","Of course. Here you are.","当然，给您。"],
-  ["y","Thank you very much.","非常感谢。"]]}]},
+  ["y","Thank you very much.","非常感谢。"]]},
+ {title:"A problem with a card",zh:"银行卡出问题",turns:[
+  ["y","Hello, my card isn't working.","你好，我的卡不能用了。"],
+  ["t","I'm sorry to hear that. Let's take a look.","很抱歉。我们看一下。"],
+  ["y","It was declined at the shop.","在店里被拒付了。"],
+  ["t","Can I see the card and some ID, please?","可以看一下卡和证件吗？"],
+  ["y","Yes, here you are.","好的，给您。"],
+  ["t","It looks like your card has expired.","看起来您的卡过期了。"],
+  ["y","Oh, I didn't notice.","哦，我没注意到。"],
+  ["t","Don't worry. We'll order you a new one.","别担心，我们给您办一张新的。"],
+  ["y","How long will it take?","需要多久？"],
+  ["t","About a week. We'll post it to you.","大约一周，会寄给您。"]]}]},
 
 {id:"dir",em:"🧭",name:"Asking for Directions",zh:"问路",convos:[
  {title:"Finding the way",zh:"找路",turns:[
@@ -315,7 +447,18 @@ const SCEN=[
   ["y","Left at the bank. Thank you.","在银行左转。谢谢。"],
   ["t","You're welcome. You can't miss it.","不客气，很好找。"],
   ["y","Thanks for your help.","谢谢你的帮助。"],
-  ["t","No worries at all.","不客气。"]]}]},
+  ["t","No worries at all.","不客气。"]]},
+ {title:"Inside a shopping centre",zh:"在商场里问路",turns:[
+  ["y","Excuse me, where are the toilets?","打扰一下，洗手间在哪里？"],
+  ["t","On the second floor, near the lifts.","在二楼，电梯旁边。"],
+  ["y","Thank you. Is there a lift?","谢谢。有电梯吗？"],
+  ["t","Yes, just around the corner.","有，就在拐角那边。"],
+  ["y","And where can I find a chemist?","哪里有药店？"],
+  ["t","Next to the supermarket, downstairs.","在超市旁边，楼下。"],
+  ["y","Could you point me the way?","能给我指个方向吗？"],
+  ["t","Sure, down these stairs and turn right.","当然，下这个楼梯然后右转。"],
+  ["y","Thank you so much for your help.","非常感谢您的帮助。"],
+  ["t","You're welcome. Enjoy your shopping.","不客气，购物愉快。"]]}]},
 
 {id:"post",em:"📮",name:"At the Post Office",zh:"在邮局",convos:[
  {title:"Sending a parcel",zh:"寄包裹",turns:[
@@ -328,7 +471,18 @@ const SCEN=[
   ["t","That'll be twenty-five dollars.","一共二十五块。"],
   ["y","How long will it take to arrive?","多久能到？"],
   ["t","About two weeks.","大概两周。"],
-  ["y","Thank you very much.","非常感谢。"]]}]},
+  ["y","Thank you very much.","非常感谢。"]]},
+ {title:"Collecting a parcel",zh:"取包裹",turns:[
+  ["y","Hello, I've come to collect a parcel.","你好，我来取包裹。"],
+  ["t","Sure. Do you have the card they left?","好的，有投递通知卡吗？"],
+  ["y","Yes, here it is.","有，在这里。"],
+  ["t","Thank you. Some ID as well, please.","谢谢。再给我看一下证件。"],
+  ["y","Here's my ID.","这是我的证件。"],
+  ["t","One moment, I'll get it for you.","稍等，我去帮您拿。"],
+  ["y","Thank you. It's from my family.","谢谢，是我家人寄的。"],
+  ["t","How nice. Here you are.","真好，给您。"],
+  ["y","Do I sign anywhere?","需要在哪里签名吗？"],
+  ["t","Yes, just here, please.","需要，请在这里签。"]]}]},
 
 {id:"meet",em:"🤝",name:"Meeting Someone New",zh:"结识新朋友",convos:[
  {title:"A first hello",zh:"初次见面",turns:[
@@ -341,7 +495,18 @@ const SCEN=[
   ["t","Do you have family nearby?","你家人住在附近吗？"],
   ["y","Yes, my daughter lives close by.","是的，我女儿住得很近。"],
   ["t","That's lovely. We should have a cup of tea sometime.","真好。改天我们一起喝杯茶吧。"],
-  ["y","I'd like that. Thank you.","好啊，谢谢你。"]]}]},
+  ["y","I'd like that. Thank you.","好啊，谢谢你。"]]},
+ {title:"At a community class",zh:"在社区课堂",turns:[
+  ["t","Is this your first time at the class?","你是第一次来上课吗？"],
+  ["y","Yes, it is. I'm a little nervous.","是的，我有点紧张。"],
+  ["t","Don't be! Everyone is very friendly.","别紧张！大家都很友好。"],
+  ["y","That's good to hear. What's your name?","那太好了。你叫什么？"],
+  ["t","I'm Judy. And you?","我叫朱迪。你呢？"],
+  ["y","I'm Mei. Nice to meet you.","我是美。很高兴认识你。"],
+  ["t","Would you like to sit with me?","想和我坐一起吗？"],
+  ["y","Yes, thank you. That's kind.","好的，谢谢，你真好。"],
+  ["t","We can help each other.","我们可以互相帮忙。"],
+  ["y","I'd like that very much.","那太好了。"]]}]},
 
 {id:"weather",em:"☀️",name:"Small Talk & Weather",zh:"闲聊天气",convos:[
  {title:"Chatting about the day",zh:"聊聊天气",turns:[
@@ -354,7 +519,239 @@ const SCEN=[
   ["t","Good idea. Did you have a nice weekend?","好主意。周末过得好吗？"],
   ["y","Yes, I visited my grandchildren.","挺好的，我去看了孙子孙女。"],
   ["t","How lovely! Well, enjoy your day.","真好！那，祝你今天愉快。"],
-  ["y","Thank you, you too!","谢谢，你也是！"]]}]}
+  ["y","Thank you, you too!","谢谢，你也是！"]]},
+ {title:"Making weekend plans",zh:"聊周末安排",turns:[
+  ["t","Any plans for the weekend?","周末有什么安排吗？"],
+  ["y","Not yet. Maybe I'll visit the park.","还没有，也许去公园走走。"],
+  ["t","That sounds lovely. The weather should be nice.","听起来不错，天气应该很好。"],
+  ["y","I hope so. What about you?","希望如此。你呢？"],
+  ["t","We're having a barbecue on Sunday.","我们周日要烧烤。"],
+  ["y","How fun! I love a barbecue.","真有趣！我喜欢烧烤。"],
+  ["t","You're welcome to join us.","欢迎你一起来。"],
+  ["y","Really? That's very kind.","真的吗？你太客气了。"],
+  ["t","Of course! Come at noon.","当然！中午来吧。"],
+  ["y","Thank you, I'd love to.","谢谢，我很乐意。"]]}]},
+
+{id:"train",em:"🚆",name:"Catching the Train",zh:"坐火车",convos:[
+ {title:"Getting on the right train",zh:"坐对车",turns:[
+  ["y","Excuse me, which platform for the city?","打扰一下，去市区在几号站台？"],
+  ["t","Platform two. The next train is in five minutes.","二号站台，下一班车五分钟后到。"],
+  ["y","Do I tap my card here?","在这里刷卡吗？"],
+  ["t","Yes, tap on at the gate.","是的，进站时刷卡。"],
+  ["y","How many stops to Town Hall?","到市政厅坐几站？"],
+  ["t","Three stops.","三站。"],
+  ["y","Could you tell me when we're there?","到站能提醒我一下吗？"],
+  ["t","Sure, I'll let you know.","好的，我会告诉您。"],
+  ["y","Thank you so much.","太感谢了。"],
+  ["t","No worries. Safe travels!","不客气，一路平安！"]]},
+ {title:"The train is delayed",zh:"火车晚点",turns:[
+  ["y","Excuse me, is the city train running?","打扰一下，去市区的车还开吗？"],
+  ["t","Yes, but it's a few minutes late.","开的，不过晚点几分钟。"],
+  ["y","How long is the delay?","晚多久？"],
+  ["t","About ten minutes.","大约十分钟。"],
+  ["y","Thank you. Is this the right platform?","谢谢。是这个站台吗？"],
+  ["t","Yes, platform one.","对，一号站台。"],
+  ["y","Does it stop at Central?","在中央车站停吗？"],
+  ["t","Yes, it does.","停的。"],
+  ["y","Thank you for your help.","谢谢你的帮助。"],
+  ["t","You're welcome.","不客气。"]]}]},
+
+{id:"airport",em:"✈️",name:"At the Airport",zh:"在机场",convos:[
+ {title:"Checking in",zh:"办理登机",turns:[
+  ["t","Good morning. May I see your passport, please?","早上好，请出示您的护照。"],
+  ["y","Yes, here it is.","好的，给您。"],
+  ["t","Where are you flying today?","您今天飞往哪里？"],
+  ["y","To Beijing.","去北京。"],
+  ["t","How many bags are you checking in?","您托运几件行李？"],
+  ["y","Just one suitcase.","一个行李箱。"],
+  ["t","Please put it on the scale.","请把它放到秤上。"],
+  ["y","Is it too heavy?","超重了吗？"],
+  ["t","No, it's fine. Here's your boarding pass.","没有，正好。这是您的登机牌。"],
+  ["y","Thank you. Which gate is it?","谢谢。登机口是几号？"],
+  ["t","Gate twelve. Boarding at ten.","十二号，十点登机。"],
+  ["y","Thank you very much.","非常感谢。"]]},
+ {title:"Finding the gate",zh:"找登机口",turns:[
+  ["y","Excuse me, where is gate twelve?","打扰一下，十二号登机口在哪里？"],
+  ["t","Go straight and follow the signs.","一直走，跟着指示牌。"],
+  ["y","Do I need to go through security?","需要过安检吗？"],
+  ["t","Yes, security is just ahead.","需要，安检就在前面。"],
+  ["y","Is it far?","远吗？"],
+  ["t","About five minutes' walk.","走路大约五分钟。"],
+  ["y","I'm worried I'll be late.","我有点担心会迟到。"],
+  ["t","You have plenty of time. Don't worry.","时间很充裕，别担心。"],
+  ["y","That's a relief. Thank you.","太好了，谢谢。"],
+  ["t","Have a good flight!","祝您旅途愉快！"]]}]},
+
+{id:"dentist",em:"🦷",name:"At the Dentist",zh:"看牙医",convos:[
+ {title:"A sore tooth",zh:"牙疼",turns:[
+  ["t","Hello, come and sit down. What's the matter?","你好，请坐。哪里不舒服？"],
+  ["y","I have a toothache on this side.","我这边牙疼。"],
+  ["t","How long has it been hurting?","疼多久了？"],
+  ["y","For about a week.","大约一周了。"],
+  ["t","Does it hurt with hot or cold drinks?","喝冷热的东西疼吗？"],
+  ["y","Yes, especially cold water.","疼，尤其是冷水。"],
+  ["t","Let me take a look. Open wide, please.","我看一下，请张大嘴。"],
+  ["y","Is it bad?","严重吗？"],
+  ["t","You have a small cavity. I can fill it today.","有个小蛀牙，今天就能补。"],
+  ["y","Will it hurt?","会疼吗？"],
+  ["t","No, I'll numb it first.","不会，我先打麻药。"],
+  ["y","Thank you, doctor.","谢谢医生。"]]}]},
+
+{id:"emergency",em:"🚑",name:"In an Emergency",zh:"紧急情况",convos:[
+ {title:"Calling for help",zh:"打紧急电话",turns:[
+  ["t","Emergency. Do you need police, fire or ambulance?","紧急服务。您需要警察、消防还是救护车？"],
+  ["y","Ambulance, please. My husband has fallen.","请派救护车，我丈夫摔倒了。"],
+  ["t","Stay calm. What's your address?","请冷静。您的地址是？"],
+  ["y","Twelve Green Street.","绿街十二号。"],
+  ["t","Is he breathing?","他还有呼吸吗？"],
+  ["y","Yes, but he can't get up.","有，但他起不来。"],
+  ["t","Help is on the way. Stay with him.","救护车在路上了，请陪着他。"],
+  ["y","Please hurry.","请快一点。"],
+  ["t","They'll be there very soon. Keep him warm.","他们很快就到，给他保暖。"],
+  ["y","Thank you.","谢谢。"]]},
+ {title:"Feeling unwell in public",zh:"在外面不舒服",turns:[
+  ["y","Excuse me, I don't feel well.","打扰一下，我不太舒服。"],
+  ["t","Oh dear. Would you like to sit down?","哎呀，您要坐下吗？"],
+  ["y","Yes, please. I feel dizzy.","好的，我头晕。"],
+  ["t","Can I get you some water?","我给您拿点水好吗？"],
+  ["y","Yes, thank you.","好的，谢谢。"],
+  ["t","Should I call someone for you?","要我帮您打电话找人吗？"],
+  ["y","Could you call my daughter, please?","能帮我打给我女儿吗？"],
+  ["t","Of course. What's the number?","当然，号码是多少？"],
+  ["y","It's in my phone, under “daughter”.","在我手机里，写着“女儿”。"],
+  ["t","I'll call her now. Just rest.","我这就打，您先休息。"]]}]},
+
+{id:"market",em:"🍎",name:"At the Market",zh:"买菜",convos:[
+ {title:"Buying fruit and vegetables",zh:"买水果蔬菜",turns:[
+  ["t","Morning! The apples are lovely today.","早上好！今天的苹果很好。"],
+  ["y","How much are they?","多少钱？"],
+  ["t","Three dollars a kilo.","三块钱一公斤。"],
+  ["y","I'll take one kilo, please.","我要一公斤，谢谢。"],
+  ["t","Anything else?","还要别的吗？"],
+  ["y","Are these tomatoes fresh?","这些西红柿新鲜吗？"],
+  ["t","Very fresh, picked this morning.","很新鲜，今早刚摘的。"],
+  ["y","I'll have half a kilo.","我要半公斤。"],
+  ["t","That's five dollars altogether.","一共五块。"],
+  ["y","Here you are. Thank you.","给您，谢谢。"]]}]},
+
+{id:"bakery",em:"🥐",name:"At the Bakery",zh:"面包店",convos:[
+ {title:"Buying bread",zh:"买面包",turns:[
+  ["t","Hi there! What would you like?","你好！要点什么？"],
+  ["y","Could I have a loaf of bread, please?","请给我一个面包。"],
+  ["t","White or wholemeal?","白面包还是全麦的？"],
+  ["y","Wholemeal, please.","全麦的，谢谢。"],
+  ["t","Would you like it sliced?","要切片吗？"],
+  ["y","Yes, please. And two bread rolls.","好的。再要两个小面包。"],
+  ["t","Anything else?","还要别的吗？"],
+  ["y","No, that's all, thank you.","不用了，就这些，谢谢。"],
+  ["t","That's six dollars.","一共六块。"],
+  ["y","Here you are.","给您。"]]}]},
+
+{id:"library",em:"📚",name:"At the Library",zh:"图书馆",convos:[
+ {title:"Joining and borrowing",zh:"办证借书",turns:[
+  ["y","Hello, I'd like to join the library.","你好，我想办张借书证。"],
+  ["t","Welcome! Do you have ID with your address?","欢迎！有带地址的证件吗？"],
+  ["y","Yes, here it is.","有，在这里。"],
+  ["t","Lovely. I'll make you a card now.","好的，我现在给您办卡。"],
+  ["y","Can I borrow books in Chinese?","可以借中文书吗？"],
+  ["t","Yes, they're on the second floor.","可以，在二楼。"],
+  ["y","How many can I borrow?","可以借几本？"],
+  ["t","Up to ten, for three weeks.","最多十本，借三周。"],
+  ["y","Wonderful. Thank you so much.","太好了，非常感谢。"],
+  ["t","You're welcome. Enjoy your reading!","不客气，祝您阅读愉快！"]]}]},
+
+{id:"takeaway",em:"🥡",name:"Ordering Takeaway",zh:"点外卖",convos:[
+ {title:"Ordering on the phone",zh:"电话点餐",turns:[
+  ["t","Hello, Golden Kitchen.","您好，金厨餐厅。"],
+  ["y","Hi, I'd like to order some takeaway.","你好，我想点外卖。"],
+  ["t","Sure, what would you like?","好的，要点什么？"],
+  ["y","Fried rice and some spring rolls, please.","炒饭和春卷，谢谢。"],
+  ["t","Anything to drink?","要饮料吗？"],
+  ["y","No, thank you.","不用了，谢谢。"],
+  ["t","For pick-up or delivery?","自取还是送餐？"],
+  ["y","Pick-up, please. How long will it be?","自取，谢谢。要多久？"],
+  ["t","About twenty minutes.","大约二十分钟。"],
+  ["y","Great, thank you.","好的，谢谢。"]]}]},
+
+{id:"vaccine",em:"💉",name:"Getting a Vaccination",zh:"打疫苗",convos:[
+ {title:"The flu shot",zh:"打流感疫苗",turns:[
+  ["t","Hello. Are you here for your flu shot?","你好，您是来打流感疫苗的吗？"],
+  ["y","Yes, I am.","是的。"],
+  ["t","Have you had one before?","以前打过吗？"],
+  ["y","Yes, last year.","打过，去年。"],
+  ["t","Any reactions last time?","上次有什么反应吗？"],
+  ["y","No, I was fine.","没有，一切正常。"],
+  ["t","Good. Which arm would you like?","好的。打哪只胳膊？"],
+  ["y","My left arm, please.","左胳膊，谢谢。"],
+  ["t","Small scratch… all done!","有点刺……好了！"],
+  ["y","Oh, that was quick! Thank you.","哦，真快！谢谢。"]]}]},
+
+{id:"optom",em:"👓",name:"Getting Glasses",zh:"配眼镜",convos:[
+ {title:"An eye test",zh:"验光配镜",turns:[
+  ["t","Hello, how can I help you?","你好，有什么可以帮您？"],
+  ["y","I think I need new glasses.","我想我需要配新眼镜。"],
+  ["t","When was your last eye test?","上次验光是什么时候？"],
+  ["y","About two years ago.","大约两年前。"],
+  ["t","Let's do a test today. Please read this line.","今天我们测一下。请读这一行。"],
+  ["y","It's a little blurry.","有点模糊。"],
+  ["t","That's fine. We'll find the right lenses.","没关系，我们会找到合适的镜片。"],
+  ["y","How much will the glasses cost?","眼镜大概多少钱？"],
+  ["t","It depends on the frame you choose.","看您选的镜框。"],
+  ["y","Can I look at some frames?","我可以看看镜框吗？"]]}]},
+
+{id:"family",em:"📱",name:"Video Call with Family",zh:"和家人视频",convos:[
+ {title:"Chatting with the grandchildren",zh:"和孙辈视频",turns:[
+  ["t","Hi Grandma! Can you see me?","奶奶好！能看到我吗？"],
+  ["y","Yes! Hello, darling. How are you?","能！你好，宝贝。你好吗？"],
+  ["t","I'm good! I got a star at school today.","我很好！今天在学校得了颗星星。"],
+  ["y","Well done! I'm so proud of you.","真棒！我真为你骄傲。"],
+  ["t","Are you coming to visit soon?","你很快来看我们吗？"],
+  ["y","Yes, next weekend.","是的，下周末。"],
+  ["t","Yay! I miss you.","耶！我想你。"],
+  ["y","I miss you too, sweetheart.","我也想你，亲爱的。"],
+  ["t","Love you, Grandma!","爱你，奶奶！"],
+  ["y","Love you too. See you soon.","我也爱你，很快见。"]]}]},
+
+{id:"park",em:"🌳",name:"At the Park",zh:"在公园",convos:[
+ {title:"A chat on a walk",zh:"散步闲聊",turns:[
+  ["t","Good morning! Lovely morning for a walk.","早上好！真是散步的好天气。"],
+  ["y","It is! The flowers are beautiful.","是啊！花开得真美。"],
+  ["t","Do you walk here often?","您常来这里散步吗？"],
+  ["y","Most mornings, for some exercise.","大多数早上来，锻炼一下。"],
+  ["t","That's a good habit.","好习惯。"],
+  ["y","Is the café in the park open?","公园里的咖啡馆开门了吗？"],
+  ["t","Yes, it opens at eight.","开了，八点开门。"],
+  ["y","Lovely. I might get a tea.","真好，我去喝杯茶。"],
+  ["t","Enjoy your morning!","祝您早上愉快！"],
+  ["y","You too. Take care.","你也是，保重。"]]}]},
+
+{id:"return",em:"🔁",name:"Returning an Item",zh:"退货",convos:[
+ {title:"A faulty item",zh:"退有问题的商品",turns:[
+  ["y","Hello, I'd like to return this kettle.","你好，我想退这个水壶。"],
+  ["t","Okay. What's the problem?","好的，有什么问题？"],
+  ["y","It stopped working after one week.","用了一周就坏了。"],
+  ["t","I'm sorry about that. Do you have the receipt?","很抱歉。有收据吗？"],
+  ["y","Yes, here it is.","有，在这里。"],
+  ["t","Would you like a refund or a replacement?","您要退款还是换新的？"],
+  ["y","A refund, please.","退款，谢谢。"],
+  ["t","No problem. I'll put it back on your card.","没问题，我退到您的卡上。"],
+  ["y","How long will it take?","需要多久？"],
+  ["t","A few days.","几天就到。"]]}]},
+
+{id:"hotel",em:"🏨",name:"At a Hotel",zh:"在酒店",convos:[
+ {title:"Checking in",zh:"办理入住",turns:[
+  ["t","Good afternoon. Do you have a booking?","下午好，您有预订吗？"],
+  ["y","Yes, under the name Lin.","有，用林这个名字订的。"],
+  ["t","Let me check… Yes, two nights.","我查一下……有的，住两晚。"],
+  ["y","That's right.","对。"],
+  ["t","May I see some ID, please?","可以看一下证件吗？"],
+  ["y","Here you are.","给您。"],
+  ["t","Here's your key. Room three-oh-five.","这是您的钥匙，305房间。"],
+  ["y","Is breakfast included?","包含早餐吗？"],
+  ["t","Yes, from seven to nine.","包含，七点到九点。"],
+  ["y","Lovely. Where is the lift?","太好了。电梯在哪里？"],
+  ["t","Just to your right.","就在您右边。"],
+  ["y","Thank you very much.","非常感谢。"]]}]}
 ];
 
 /* ===== state ===== */
@@ -411,8 +808,9 @@ const app=$("app");
 function render(){
   applyFlags();
   if(view==="home")app.innerHTML=rHome();
+  else if(view==="list")app.innerHTML=rList();
   else if(view==="convo")app.innerHTML=rConvo();
-  window.scrollTo(0,view==="home"?0:document.body.scrollHeight);
+  window.scrollTo(0,(view==="home"||view==="list")?0:document.body.scrollHeight);
 }
 function toolbtns(){
   return `<button class="iconbtn" data-a="t:zh" title="Chinese 中文开关" style="opacity:${showZh?1:.45}">中</button>
@@ -442,6 +840,23 @@ function rHome(){
     <div style="margin-top:.7rem">Made with ♥ for Mum · 用心为妈妈制作</div>
   </footer>`;
 }
+function rList(){
+  return `
+  <div class="topbar">
+    <button class="backbtn" data-a="home">‹ ${t("Topics","话题")}</button>
+    <div style="flex:1;min-width:0"><div class="ctitle">${scen.em} ${esc(scen.name)}<span class="zh">${esc(scen.zh)}</span></div></div>
+    ${toolbtns()}
+  </div>
+  <div class="intro">💬 <b>${t("Choose a chat to practise.","选一段对话来练习。")}</b></div>
+  <div class="grid">
+    ${scen.convos.map((c,i)=>`<button class="scen" data-a="pick:${i}">
+      <span class="em">💬</span>
+      <span class="nm">${esc(c.title)}<span class="zh">${esc(c.zh)}</span></span>
+      <span class="cc">${c.turns.length} ${t("lines","句")}</span>
+    </button>`).join("")}
+  </div>
+  <div class="spacer"></div>`;
+}
 function rConvo(){
   const turns=convo.turns;
   // build thread up to current step
@@ -464,7 +879,8 @@ function rConvo(){
       <div class="sub">${t("You just had a whole conversation in English. Well done!","你刚刚用英语完成了一整段对话，真棒！")}</div>
       <div class="row" style="margin-top:1.2rem">
         <button class="btn btn-primary" data-a="restart">🔁 ${t("Practise again","再练一次")}</button>
-        <button class="btn btn-soft" data-a="home">${t("Other chats","其他对话")}</button>
+        ${scen.convos.length>1?`<button class="btn btn-soft" data-a="list">💬 ${t("More chats here","更多对话")}</button>`:""}
+        <button class="btn ${scen.convos.length>1?"btn-plain":"btn-soft"}" data-a="home">${t("Other topics","其他话题")}</button>
       </div></div>`;
   }else{
     const[who,en,zh]=turns[step];
@@ -497,7 +913,7 @@ function rConvo(){
   }
   return `
   <div class="topbar">
-    <button class="backbtn" data-a="home">‹ ${t("Back","返回")}</button>
+    <button class="backbtn" data-a="${scen.convos.length>1?"list":"home"}">‹ ${t("Back","返回")}</button>
     <div style="flex:1;min-width:0"><div class="ctitle">${scen.em} ${esc(scen.name)}<span class="zh">${esc(convo.title)} · ${esc(convo.zh)}</span></div></div>
     ${toolbtns()}
   </div>
@@ -514,7 +930,10 @@ function rConvo(){
 function t(en,zh){return en+'<span class="zh"> '+zh+'</span>';}
 
 /* ===== flow ===== */
-function openScen(id){ scen=SCEN.find(s=>s.id===id); convo=scen.convos[0]; step=0; revealed=false; micReset(); view="convo"; render(); autoSpeak(); }
+function openScen(id){ scen=SCEN.find(s=>s.id===id); micReset();
+  if(scen.convos.length>1){ view="list"; render(); }
+  else { openConvo(0); } }
+function openConvo(i){ convo=scen.convos[i]; step=0; revealed=false; micReset(); view="convo"; render(); autoSpeak(); }
 function autoSpeak(){ // speak the current "them" line automatically
   if(view!=="convo"||step>=convo.turns.length)return;
   const cur=convo.turns[step];
@@ -531,7 +950,9 @@ document.addEventListener("click",e=>{
   const el=e.target.closest("[data-a]"); if(!el)return;
   const a=el.dataset.a;
   if(a==="home"){view="home";micReset();render();return;}
+  if(a==="list"){view="list";micReset();render();return;}
   if(a.startsWith("open:")){openScen(a.slice(5));return;}
+  if(a.startsWith("pick:")){openConvo(+a.slice(5));return;}
   if(a==="say"){say(el.dataset.say);return;}
   if(a==="mic"){startListen(el.dataset.say||"");return;}
   if(a==="reveal"){revealed=true;render();return;}
