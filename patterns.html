@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#177a4c">
+<title>Step by Step English</title>
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Noto+Sans+SC:wght@400;700;900&display=swap">
+<style>
+:root{
+  --bg:#f6f3ec; --surface:#fffdf8; --surface2:#f1ede2; --ink:#27241d; --ink2:#6b665a;
+  --muted:#96907f; --line:#e7e1d2; --accent:#177a4c; --accent-ink:#fff; --accent-soft:#e2f1e8;
+  --them:#eef0f2; --them-ink:#27241d; --gold:#d98e04; --gold-soft:#faf0da; --danger:#c03d3d; --danger-soft:#f9e7e7;
+  --shadow:0 1px 2px rgba(68,58,36,.06),0 6px 18px rgba(68,58,36,.07);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#15130f; --surface:#201d17; --surface2:#2a261e; --ink:#f3efe5; --ink2:#b4ad9c; --muted:#8a8373;
+  --line:#363126; --accent:#3dbd7d; --accent-ink:#0c2417; --accent-soft:#1d3528; --them:#2c2a24; --them-ink:#f3efe5;
+  --gold:#e8a93c; --gold-soft:#372c15; --danger:#e06c6c; --danger-soft:#3a2020;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.35); color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#15130f; --surface:#201d17; --surface2:#2a261e; --ink:#f3efe5; --ink2:#b4ad9c; --muted:#8a8373;
+  --line:#363126; --accent:#3dbd7d; --accent-ink:#0c2417; --accent-soft:#1d3528; --them:#2c2a24; --them-ink:#f3efe5;
+  --gold:#e8a93c; --gold-soft:#372c15; --danger:#e06c6c; --danger-soft:#3a2020;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.35); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0; height:100%}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Nunito","Noto Sans SC","Segoe UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+  font-size:17px; line-height:1.5; -webkit-tap-highlight-color:transparent;
+  padding-top:env(safe-area-inset-top,0px);
+}
+body.big{font-size:19.5px}
+.wrap{max-width:40rem; margin:0 auto; padding:0 1rem 2.5rem}
+body.nozh .zh{display:none!important}
+
+header{display:flex; align-items:center; gap:.7rem; padding:.8rem 0 .6rem}
+.logo{width:3rem; height:3rem; border-radius:24%; overflow:hidden; flex:none; box-shadow:var(--shadow)}
+.logo svg{width:100%; height:100%; display:block}
+h1{margin:0; font-size:1.35rem; font-weight:900; line-height:1.1}
+h1 .zh{display:block; font-size:.88rem; font-weight:700; color:var(--ink2)}
+.iconbtn{flex:none; border:2px solid var(--line); background:var(--surface); color:var(--ink);
+  border-radius:14px; min-height:2.8rem; min-width:2.8rem; font-size:1rem; font-weight:800; cursor:pointer; padding:0 .6rem}
+
+.intro{background:var(--accent-soft); color:var(--accent); border-radius:16px; padding:.9rem 1rem; margin:.4rem 0 1rem; font-weight:700}
+.intro b{font-weight:900}
+.intro .zh{display:block; color:var(--ink2); font-weight:600; margin-top:.25em}
+
+/* progress + lead */
+.progress{height:.55rem; background:var(--surface2); border-radius:999px; overflow:hidden; margin:.2rem 0 .35rem}
+.progress > i{display:block; height:100%; background:var(--accent); border-radius:999px; transition:width .3s ease}
+.lead{color:var(--ink2); font-weight:800; font-size:.92rem; margin:0 0 .7rem}
+
+/* lesson list */
+.plist{display:flex; flex-direction:column; gap:.55rem}
+.lrow{display:flex; align-items:center; gap:.85rem; text-align:left; background:var(--surface); border:1px solid var(--line);
+  border-radius:16px; box-shadow:var(--shadow); padding:.8rem 1rem; cursor:pointer; color:var(--ink); width:100%}
+.lrow:active{transform:scale(.99)}
+.lnum{flex:none; width:2.5rem; height:2.5rem; border-radius:50%; background:var(--accent-soft); color:var(--accent);
+  display:flex; align-items:center; justify-content:center; font-weight:900; font-size:1.05rem}
+.lrow.done .lnum{background:var(--accent); color:var(--accent-ink)}
+.lbody{flex:1; min-width:0}
+.ltitle{display:block; font-weight:900; font-size:1.08rem; line-height:1.2}
+.lfocus{display:block; color:var(--ink2); font-weight:700; font-size:.86rem; margin-top:.1em}
+
+/* lesson view */
+.topbar{display:flex; align-items:center; gap:.6rem; padding:.8rem 0 .4rem; position:sticky; top:env(safe-area-inset-top,0px); background:var(--bg); z-index:20}
+.backbtn{display:flex; align-items:center; gap:.3rem; font-weight:800; color:var(--ink2); background:var(--surface);
+  border:1px solid var(--line); border-radius:999px; padding:.5rem .95rem; min-height:2.7rem; font-size:1rem; cursor:pointer}
+.ctitle{font-weight:900; font-size:1.1rem; line-height:1.15}
+.ctitle .zh{display:block; font-size:.8rem; font-weight:700; color:var(--ink2)}
+
+.sec{margin:1.15rem 0 .3rem}
+.sechd{font-size:.8rem; font-weight:900; letter-spacing:.04em; text-transform:uppercase; color:var(--accent); margin-bottom:.55rem}
+
+.thread{display:flex; flex-direction:column; gap:.55rem; padding-bottom:.2rem}
+.bubble{max-width:86%; padding:.65rem .9rem; border-radius:18px; box-shadow:var(--shadow)}
+.bubble .en{font-weight:800; font-size:1.08rem; line-height:1.4}
+.bubble .zh{color:var(--ink2); font-weight:700; font-size:.92rem; margin-top:.12em}
+.bubble .spk{margin-top:.35rem}
+.them{align-self:flex-start; background:var(--them); color:var(--them-ink); border-bottom-left-radius:5px}
+.them .zh{color:var(--ink2)}
+.you{align-self:flex-end; background:var(--accent); color:var(--accent-ink); border-bottom-right-radius:5px}
+.you .zh{color:var(--accent-ink); opacity:.85}
+@keyframes pop{from{opacity:0; transform:translateY(8px)}to{opacity:1; transform:none}}
+.bubble{animation:pop .2s ease both}
+@media (prefers-reduced-motion:reduce){.bubble{animation:none}}
+.speak-btn{display:inline-flex; align-items:center; gap:.35rem; background:rgba(255,255,255,.18); color:inherit;
+  border:none; border-radius:999px; min-height:2.2rem; padding:.25rem .8rem; font-weight:800; font-size:.92rem; cursor:pointer}
+.them .speak-btn{background:var(--accent-soft); color:var(--accent)}
+.speak-btn:active{transform:scale(.95)}
+
+.pbox{background:var(--surface); border:2px solid var(--accent); border-radius:18px; box-shadow:var(--shadow); padding:1rem 1.1rem}
+.pbox .frame{font-weight:900; font-size:1.28rem; line-height:1.4; color:var(--accent)}
+.pbox .pzh{color:var(--ink2); font-weight:700; margin-top:.45rem}
+.note{background:var(--gold-soft); color:var(--gold); border-radius:12px; padding:.6rem .85rem; font-weight:800; margin-top:.75rem; font-size:.95rem}
+
+.ditem{display:flex; align-items:center; gap:.55rem; background:var(--surface); border:1px solid var(--line);
+  border-radius:14px; padding:.6rem .6rem .6rem .95rem; box-shadow:var(--shadow)}
+.ditem + .ditem, .micres + .ditem{margin-top:.5rem}
+.dtext{flex:1; min-width:0}
+.dtext .en{font-weight:800; font-size:1.06rem; line-height:1.35}
+.dtext .zh{color:var(--ink2); font-weight:700; font-size:.9rem; margin-top:.05em}
+.dbtns{display:flex; gap:.35rem; flex:none}
+.mini{flex:none; border:1px solid var(--line); background:var(--surface2); color:var(--ink); border-radius:999px;
+  min-height:2.6rem; min-width:2.6rem; font-size:1.1rem; cursor:pointer; padding:0 .55rem; font-weight:800}
+.mini:active{transform:scale(.93)}
+
+.row{display:flex; gap:.6rem; margin-top:.8rem; flex-wrap:wrap}
+.btn{display:flex; align-items:center; justify-content:center; gap:.45rem; min-height:3.3rem; padding:.5rem 1rem;
+  border-radius:16px; font-weight:900; font-size:1.1rem; cursor:pointer; border:none; flex:1; min-width:9rem}
+.btn-primary{background:var(--accent); color:var(--accent-ink); box-shadow:var(--shadow)}
+.btn-soft{background:var(--accent-soft); color:var(--accent)}
+.btn-plain{background:var(--surface); border:2px solid var(--line); color:var(--ink)}
+.btn:active{transform:scale(.98)}
+.micres{margin-top:.5rem; border-radius:14px; padding:.55rem .9rem; font-weight:800; text-align:center}
+.micres.good{background:var(--accent-soft); color:var(--accent)}
+.micres.try{background:var(--surface2); color:var(--ink2)}
+.micres.listening{background:var(--danger-soft); color:var(--danger)}
+.micheard{font-weight:800; color:var(--ink2); margin-top:.2rem; font-size:.95rem}
+
+.spacer{height:1rem}
+footer{margin-top:2rem; text-align:center; color:var(--muted); font-weight:700; font-size:.9rem}
+footer a{color:var(--accent); font-weight:800}
+.navlinks{display:flex; gap:.5rem; justify-content:center; margin:.4rem 0 0; flex-wrap:wrap}
+.navlinks a{text-decoration:none; background:var(--surface); border:1px solid var(--line); color:var(--ink2);
+  border-radius:999px; padding:.4rem .9rem; font-weight:800; font-size:.92rem}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script>
+"use strict";
+const LOGO=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="logo">
+<defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#23a56a"/><stop offset="1" stop-color="#136b43"/></linearGradient></defs>
+<rect width="512" height="512" rx="116" fill="url(#g1)"/>
+<circle cx="140" cy="186" r="78" fill="#c3cbcf"/><circle cx="372" cy="186" r="78" fill="#c3cbcf"/>
+<circle cx="140" cy="186" r="42" fill="#f0c3c9"/><circle cx="372" cy="186" r="42" fill="#f0c3c9"/>
+<circle cx="256" cy="300" r="148" fill="#dde3e6"/>
+<circle cx="176" cy="346" r="15" fill="#f0c3c9" opacity=".85"/><circle cx="336" cy="346" r="15" fill="#f0c3c9" opacity=".85"/>
+<circle cx="206" cy="270" r="15" fill="#2f3437"/><circle cx="306" cy="270" r="15" fill="#2f3437"/>
+<circle cx="211" cy="264" r="5" fill="#fff"/><circle cx="311" cy="264" r="5" fill="#fff"/>
+<ellipse cx="256" cy="330" rx="34" ry="46" fill="#384043"/><ellipse cx="245" cy="312" rx="9" ry="13" fill="#fff" opacity=".25"/>
+<path d="M224 392 Q256 414 288 392" fill="none" stroke="#384043" stroke-width="11" stroke-linecap="round"/>
+<rect x="300" y="46" width="180" height="122" rx="34" fill="#fff"/><path d="M352 158 L330 206 L398 166 Z" fill="#fff"/>
+<text x="390" y="134" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="76" font-weight="800" fill="#157347">Aa</text></svg>`;
+(function(){var f=document.createElement("link");f.rel="icon";f.type="image/svg+xml";f.href="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(LOGO);document.head.appendChild(f);})();
+
+/* ===== LESSONS (original content, in the step-by-step style of New Concept English Book 1) =====
+   dia turn = [who,'en','zh']  who: 'a'=person A, 'b'=person B    drill item = ['en','zh'] */
+const PAT=[
+{id:"be",title:"am · is · are",zh:"动词 be：是",focus:["Say what someone or something is.","用 be 动词说“是”。"],
+ dia:[["a","Hello, I'm Mei.","你好，我是美。"],["b","Hi, I'm Tom. Nice to meet you.","你好，我是汤姆，很高兴认识你。"],["a","Nice to meet you too.","我也很高兴认识你。"]],
+ frame:"I am … · you / we / they are … · he / she / it is …",frameZh:"I 用 am；he / she / it 用 is；you / we / they 用 are。",
+ drill:[["I am happy.","我很开心。"],["You are very kind.","你人很好。"],["He is my husband.","他是我丈夫。"],["She is my daughter.","她是我女儿。"],["It is a lovely day.","今天天气真好。"],["We are good friends.","我们是好朋友。"]],
+ note:"短写：I'm, you're, he's, she's, it's, we're, they're。"},
+
+{id:"thisthat",title:"this · that",zh:"这个 · 那个",focus:["Point at things near and far.","指近处和远处的东西。"],
+ dia:[["a","What is this?","这是什么？"],["b","This is a cup.","这是一个杯子。"],["a","And what is that?","那是什么？"],["b","That is a window.","那是一扇窗户。"]],
+ frame:"This is … (near) · That is … (far)",frameZh:"this 指近的，that 指远的。",
+ drill:[["This is a book.","这是一本书。"],["This is my phone.","这是我的手机。"],["That is a door.","那是一扇门。"],["That is your bag.","那是你的包。"],["This is tea.","这是茶。"],["That is the bus.","那是公交车。"]],
+ note:""},
+
+{id:"aan",title:"a · an",zh:"a 和 an",focus:["Say “a” or “an” before a thing.","在东西前面用 a 或 an。"],
+ dia:[["a","What is this?","这是什么？"],["b","It's an apple.","这是一个苹果。"],["a","And this one?","这个呢？"],["b","It's a banana.","这是一根香蕉。"]],
+ frame:"a + 辅音开头 · an + 元音开头",frameZh:"词的发音以 a e i o u 开头，用 an；其余用 a。",
+ drill:[["a cat","一只猫"],["a dog","一只狗"],["an egg","一个鸡蛋"],["an orange","一个橙子"],["a house","一座房子"],["an umbrella","一把伞"]],
+ note:"看发音，不只看字母：an hour（小时，h 不发音）。"},
+
+{id:"isare_q",title:"Is …? · Are …?",zh:"问：是不是？",focus:["Ask yes/no questions and answer.","问“是不是”，并简短回答。"],
+ dia:[["a","Is this your bag?","这是你的包吗？"],["b","Yes, it is.","是的。"],["a","Are you tired?","你累吗？"],["b","No, I'm not.","不，我不累。"]],
+ frame:"Is it …? → Yes, it is. / No, it isn't.",frameZh:"用 be 动词开头提问；回答用 Yes / No。",
+ drill:[["Is this your key? — Yes, it is.","这是你的钥匙吗？——是的。"],["Is he your son? — No, he isn't.","他是你儿子吗？——不是。"],["Are you ready? — Yes, I am.","你准备好了吗？——好了。"],["Are they open? — No, they aren't.","他们开门吗？——没开。"],["Is it far? — No, it isn't.","远吗？——不远。"],["Are you okay? — Yes, I am.","你还好吗？——还好。"]],
+ note:""},
+
+{id:"poss",title:"my · your · his · her",zh:"我的 · 你的",focus:["Say whose something is.","说东西是谁的。"],
+ dia:[["a","Is this your umbrella?","这是你的伞吗？"],["b","No, it's her umbrella.","不，是她的伞。"],["a","Where is my umbrella?","我的伞在哪里？"],["b","It's right here.","就在这里。"]],
+ frame:"my · your · his · her · our · their + 东西",frameZh:"这些词后面要跟一样东西。",
+ drill:[["my coat","我的外套"],["your hat","你的帽子"],["his car","他的车"],["her bag","她的包"],["our home","我们的家"],["their dog","他们的狗"]],
+ note:""},
+
+{id:"plural",title:"one · many  (-s)",zh:"一个 · 多个",focus:["Talk about more than one.","说不止一个。"],
+ dia:[["a","How many apples?","几个苹果？"],["b","Three apples, please.","三个苹果，谢谢。"],["a","These are very fresh.","这些很新鲜。"],["b","Yes, those are nice too.","是的，那些也不错。"]],
+ frame:"one book → two books · this → these · that → those",frameZh:"多数加 -s；this / that 变 these / those。",
+ drill:[["one cup → two cups","一个杯子 → 两个杯子"],["one box → two boxes","一个盒子 → 两个盒子"],["these shoes","这些鞋"],["those cars","那些车"],["two children","两个孩子"],["three women","三个女人"]],
+ note:"特殊变化：child → children，woman → women，man → men。"},
+
+{id:"wh",title:"What · Where · Who · How",zh:"疑问词",focus:["Ask with question words.","用疑问词提问。"],
+ dia:[["a","What is your name?","你叫什么名字？"],["b","My name is Mei.","我叫美。"],["a","Where are you from?","你是哪里人？"],["b","I'm from China.","我来自中国。"]],
+ frame:"What / Where / Who / How + is / are …?",frameZh:"疑问词放在句子开头。",
+ drill:[["What is this?","这是什么？"],["Where is the bank?","银行在哪里？"],["Who is that?","那是谁？"],["How are you?","你好吗？"],["What time is it?","几点了？"],["Where are my glasses?","我的眼镜在哪里？"]],
+ note:""},
+
+{id:"pcont",title:"I am …ing",zh:"正在做",focus:["Say what is happening now.","说现在正在做的事。"],
+ dia:[["a","What are you doing?","你在做什么？"],["b","I'm cooking dinner.","我在做晚饭。"],["a","Is Tom sleeping?","汤姆在睡觉吗？"],["b","Yes, he's sleeping.","是的，他在睡觉。"]],
+ frame:"am / is / are + 动词-ing",frameZh:"正在进行：be + 动词加 -ing。",
+ drill:[["I'm reading.","我在看书。"],["She's cooking.","她在做饭。"],["He's working.","他在工作。"],["We're walking.","我们在散步。"],["They're talking.","他们在聊天。"],["It's raining.","在下雨。"]],
+ note:""},
+
+{id:"psimple",title:"every day",zh:"每天做的事",focus:["Talk about things you do every day.","说每天做的事。"],
+ dia:[["a","Where do you live?","你住在哪里？"],["b","I live in Sydney.","我住在悉尼。"],["a","What do you do?","你做什么？"],["b","I look after my grandchildren.","我照顾我的孙辈。"]],
+ frame:"I / you / we / they + 动词 · he / she / it + 动词-s",frameZh:"he / she / it 后面，动词要加 -s。",
+ drill:[["I live here.","我住在这里。"],["I drink tea every morning.","我每天早上喝茶。"],["She walks in the park.","她在公园散步。"],["He works on Mondays.","他周一上班。"],["We eat at six.","我们六点吃饭。"],["They speak Chinese.","他们说中文。"]],
+ note:""},
+
+{id:"dodoes",title:"Do …? · Does …?",zh:"问每天的事",focus:["Ask about everyday things.","问每天的事。"],
+ dia:[["a","Do you like tea?","你喜欢茶吗？"],["b","Yes, I do.","是的，我喜欢。"],["a","Does she speak English?","她说英语吗？"],["b","No, she doesn't.","不，她不说。"]],
+ frame:"Do you …? / Does he …? → Yes, I do. / No, he doesn't.",frameZh:"用 Do / Does 开头提问。",
+ drill:[["Do you have a car? — Yes, I do.","你有车吗？——有。"],["Do they live here? — No, they don't.","他们住这里吗？——不住。"],["Does he work? — Yes, he does.","他上班吗？——上。"],["Does it hurt? — No, it doesn't.","疼吗？——不疼。"],["Do you understand? — Yes, I do.","你明白吗？——明白。"],["Does she know? — No, she doesn't.","她知道吗？——不知道。"]],
+ note:""},
+
+{id:"there",title:"There is · There are",zh:"有",focus:["Say what is there.","说某处“有”什么。"],
+ dia:[["a","Is there a chemist near here?","这附近有药店吗？"],["b","Yes, there's one on the corner.","有，拐角处有一家。"],["a","Are there any seats?","有座位吗？"],["b","Yes, there are two.","有，有两个。"]],
+ frame:"There is + 一个 · There are + 多个",frameZh:"一个用 is，多个用 are。",
+ drill:[["There is a park near my home.","我家附近有个公园。"],["There is some milk in the fridge.","冰箱里有些牛奶。"],["There are three rooms.","有三个房间。"],["There are many people.","有很多人。"],["Is there a toilet here?","这里有洗手间吗？"],["There aren't any shops.","没有商店。"]],
+ note:""},
+
+{id:"can",title:"can · can't",zh:"能 · 会",focus:["Say what you can do; ask politely.","说“能 / 会”，礼貌地请求。"],
+ dia:[["a","Can you help me, please?","你能帮我一下吗？"],["b","Of course. What can I do?","当然，我能帮什么？"],["a","Can I pay by card?","我可以刷卡吗？"],["b","Yes, you can.","可以。"]],
+ frame:"can / can't + 动词（动词用原形）",frameZh:"can 后面，动词不加 -s。",
+ drill:[["I can swim.","我会游泳。"],["I can't drive.","我不会开车。"],["Can you speak slowly?","你能说慢一点吗？"],["Can I have a bag?","能给我一个袋子吗？"],["She can cook well.","她很会做饭。"],["He can't come today.","他今天来不了。"]],
+ note:""},
+
+{id:"prep",title:"in · on · under · next to",zh:"在…里 / 上 / 下 / 旁",focus:["Say where things are.","说东西在哪里。"],
+ dia:[["a","Where are my keys?","我的钥匙在哪里？"],["b","They're on the table.","在桌子上。"],["a","And my glasses?","我的眼镜呢？"],["b","They're in your bag.","在你的包里。"]],
+ frame:"in · on · under · next to · behind + 地方",frameZh:"这些词说位置。",
+ drill:[["The cat is on the chair.","猫在椅子上。"],["The bag is under the table.","包在桌子下面。"],["The shop is next to the bank.","商店在银行旁边。"],["The keys are in the drawer.","钥匙在抽屉里。"],["The car is behind the house.","车在房子后面。"],["Sit next to me.","坐我旁边。"]],
+ note:""},
+
+{id:"adj",title:"big · small · hot · cold",zh:"描述东西",focus:["Describe things.","描述东西。"],
+ dia:[["a","Is the soup hot?","汤热吗？"],["b","Yes, it's very hot.","是的，很烫。"],["a","This bag is heavy.","这个包很重。"],["b","Here, I'll carry it.","来，我来拿。"]],
+ frame:"It is + 形容词 · a + 形容词 + 东西",frameZh:"形容词放在 be 后面，或东西前面。",
+ drill:[["a big house","一座大房子"],["a small car","一辆小车"],["It's cold today.","今天很冷。"],["The tea is hot.","茶很烫。"],["a long day","漫长的一天"],["a new phone","一部新手机"]],
+ note:""},
+
+{id:"some",title:"some · any · much · many",zh:"数量",focus:["Talk about amounts.","说数量多少。"],
+ dia:[["a","Do we have any milk?","我们有牛奶吗？"],["b","Yes, there's some in the fridge.","有，冰箱里有一些。"],["a","How much is it?","多少钱？"],["b","Not much — two dollars.","不贵，两块。"]],
+ frame:"some（有）· any（问 / 否定）· much（不可数）· many（可数）",frameZh:"肯定句常用 some；问句、否定句常用 any。",
+ drill:[["some water","一些水"],["some apples","一些苹果"],["I don't have any money.","我没有钱。"],["Do you have any questions?","你有问题吗？"],["too much sugar","太多糖"],["many people","很多人"]],
+ note:""},
+
+{id:"time",title:"telling the time",zh:"说时间",focus:["Tell the time.","说时间。"],
+ dia:[["a","What time is it?","几点了？"],["b","It's nine o'clock.","九点了。"],["a","What time is the bus?","公交几点来？"],["b","At half past nine.","九点半。"]],
+ frame:"It's … o'clock · half past … · quarter past / to …",frameZh:"o'clock 整点；half past 半点；quarter 一刻（15 分）。",
+ drill:[["It's seven o'clock.","七点整。"],["It's half past eight.","八点半。"],["It's quarter past ten.","十点一刻（10:15）。"],["It's quarter to six.","差一刻六点（5:45）。"],["The shop opens at nine.","商店九点开门。"],["Dinner is at six.","六点吃晚饭。"]],
+ note:""},
+
+{id:"waswere",title:"was · were",zh:"过去：是 / 在",focus:["Talk about the past with was / were.","用 was / were 说过去。"],
+ dia:[["a","Where were you yesterday?","你昨天在哪里？"],["b","I was at the doctor's.","我去看医生了。"],["a","Was it busy?","人多吗？"],["b","Yes, it was very busy.","是的，很多人。"]],
+ frame:"I / he / she / it was … · you / we / they were …",frameZh:"am / is 的过去是 was；are 的过去是 were。",
+ drill:[["I was tired.","我很累。"],["She was at home.","她在家。"],["It was a good day.","那天很好。"],["We were happy.","我们很开心。"],["They were late.","他们迟到了。"],["Were you there?","你当时在吗？"]],
+ note:""},
+
+{id:"past",title:"yesterday I …ed",zh:"做过的事",focus:["Say what you did.","说做过的事。"],
+ dia:[["a","What did you do yesterday?","你昨天做了什么？"],["b","I visited my friend.","我去看了朋友。"],["a","Did you have a nice time?","玩得开心吗？"],["b","Yes, we walked in the park.","开心，我们在公园散步。"]],
+ frame:"动词 + -ed（walked, cooked）· 不规则（went, had, saw）",frameZh:"规则动词加 -ed；有些是不规则变化。",
+ drill:[["I cooked dinner.","我做了晚饭。"],["She called me.","她给我打了电话。"],["We watched TV.","我们看了电视。"],["I went to the shops.","我去了商店。"],["He had lunch.","他吃了午饭。"],["They saw a film.","他们看了电影。"]],
+ note:"常见不规则：go → went，have → had，see → saw，eat → ate。"},
+
+{id:"going",title:"going to …",zh:"打算做",focus:["Talk about plans.","说打算、计划。"],
+ dia:[["a","What are you going to do today?","你今天打算做什么？"],["b","I'm going to visit my daughter.","我打算去看女儿。"],["a","Is it going to rain?","会下雨吗？"],["b","I think so. Take an umbrella.","我想会，带把伞吧。"]],
+ frame:"am / is / are + going to + 动词",frameZh:"going to 表示打算、将要。",
+ drill:[["I'm going to rest.","我打算休息。"],["She's going to cook.","她打算做饭。"],["We're going to the park.","我们要去公园。"],["They're going to visit us.","他们打算来看我们。"],["It's going to be hot.","天要热了。"],["Are you going to come?","你会来吗？"]],
+ note:""},
+
+{id:"polite",title:"would like · please",zh:"礼貌用语",focus:["Be polite when you ask.","礼貌地请求、点东西。"],
+ dia:[["a","I'd like a cup of tea, please.","我想要一杯茶。"],["b","Of course. Anything else?","当然，还要别的吗？"],["a","No, thank you.","不用了，谢谢。"],["b","You're welcome.","不客气。"]],
+ frame:"I'd like … · Would you like …? · Could you …, please?",frameZh:"I'd like 比 I want 更礼貌。I'd like = I would like。",
+ drill:[["I'd like some water.","我想要点水。"],["Would you like a seat?","你要坐吗？"],["Could you help me, please?","你能帮我吗？"],["Can I have the bill, please?","可以结账吗？"],["Thank you very much.","非常感谢。"],["No worries.","没关系。"]],
+ note:""}
+];
+
+/* ===== state ===== */
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function t(en,zh){return en+'<span class="zh"> '+zh+'</span>';}
+function loadBool(k,d){try{const v=localStorage.getItem(k);return v==null?d:v==="1";}catch(e){return d;}}
+function storeBool(k,v){try{localStorage.setItem(k,v?"1":"0");}catch(e){}}
+function loadDone(){try{const v=JSON.parse(localStorage.getItem("pt.done")||"[]");return new Set(Array.isArray(v)?v:[]);}catch(e){return new Set();}}
+function saveDone(){try{localStorage.setItem("pt.done",JSON.stringify([...done]));}catch(e){}}
+let showZh=loadBool("pt.zh",true), big=loadBool("pt.big",false);
+let done=loadDone();
+let view="home", lesson=null, micItem=-1;
+function numOf(p){return PAT.indexOf(p)+1;}
+function applyFlags(){document.body.classList.toggle("nozh",!showZh);document.body.classList.toggle("big",big);}
+
+/* ===== speech ===== */
+const synth=window.speechSynthesis||null;
+let VOICE=null,tries=0,curU=null;
+function pickVoice(){ if(!synth)return null; const vs=synth.getVoices(); if(!vs.length)return null;
+  const en=vs.filter(v=>/^en[-_]/i.test(v.lang)); for(const p of ["en-AU","en-GB","en-US"]){const h=en.find(v=>v.lang.replace("_","-").startsWith(p)); if(h)return h;} return en[0]||null; }
+if(synth&&synth.addEventListener)synth.addEventListener("voiceschanged",()=>{VOICE=pickVoice();});
+function say(text,rate){ if(!synth||!text)return; try{ synth.cancel();
+  if(!VOICE&&tries<20){VOICE=pickVoice();tries++;}
+  const u=new SpeechSynthesisUtterance(String(text).replace(/—/g,", ")); u.lang=VOICE?VOICE.lang:"en-AU"; if(VOICE)u.voice=VOICE; u.rate=rate||.9; u.pitch=1;
+  curU=u; u.onend=u.onerror=()=>{if(curU===u)curU=null;};
+  try{if(synth.paused)synth.resume();}catch(e){} synth.speak(u);
+}catch(e){} }
+function sayAll(){ if(!synth||!lesson)return; try{synth.cancel();}catch(e){}
+  if(!VOICE&&tries<20){VOICE=pickVoice();tries++;}
+  lesson.dia.forEach(d=>{ try{ const u=new SpeechSynthesisUtterance(String(d[1]).replace(/—/g,", ")); u.lang=VOICE?VOICE.lang:"en-AU"; if(VOICE)u.voice=VOICE; u.rate=.9; u.pitch=1; synth.speak(u);}catch(e){} }); }
+
+/* ===== mic practice (encouraging) ===== */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition||null;
+const MIC={state:"idle",res:null,heard:""};
+let recT=null,recHard=null;
+function micReset(){MIC.state="idle";MIC.res=null;MIC.heard="";}
+function norm(s){return String(s).toLowerCase().replace(/[^a-z0-9' ]+/g," ").replace(/\s+/g," ").trim();}
+function overlap(a,b){const A=new Set(norm(a).split(" ").filter(w=>w.length>2)),B=norm(b).split(" ").filter(w=>w.length>2);
+  if(!B.length)return 1; let hit=0; B.forEach(w=>{if(A.has(w))hit++;}); return hit/B.length;}
+function startListen(target){
+  if(!SR||MIC.state==="listening")return;
+  try{if(synth)synth.cancel();}catch(e){}
+  let rec; try{rec=new SR();}catch(e){MIC.res="retry";render();return;}
+  rec.lang=(VOICE&&VOICE.lang)||"en-AU"; rec.interimResults=false; rec.maxAlternatives=5; rec.continuous=false;
+  MIC.state="listening"; MIC.res=null; MIC.heard=""; render();
+  let done2=false;
+  const finish=(res,heard)=>{if(done2)return; done2=true; clearTimeout(recT); clearTimeout(recHard);
+    MIC.state="idle"; MIC.res=res; MIC.heard=heard||""; render();};
+  rec.onresult=e=>{try{const seg=e.results[e.results.length-1]; let best=0,txt=seg[0].transcript;
+    for(let i=0;i<seg.length;i++){const o=overlap(seg[i].transcript,target); if(o>best){best=o;txt=seg[i].transcript;}}
+    finish(best>=0.5?"good":"close",txt);}catch(err){finish("retry","");}};
+  rec.onerror=e=>{finish((e&&e.error==="no-speech")?"none":"retry","");};
+  rec.onend=()=>{if(!done2)finish("none","");};
+  try{rec.start();}catch(e){finish("retry","");return;}
+  recT=setTimeout(()=>{try{rec.stop();}catch(e){}},9000);
+  recHard=setTimeout(()=>finish("none",""),11500);
+}
+function micResult(){
+  if(MIC.state==="listening")return `<div class="micres listening">🎤 ${t("Listening… say it now!","在听……请说！")}</div>`;
+  if(MIC.res==="good")return `<div class="micres good">🌟 ${t("Well said!","说得好！")}</div>`;
+  if(MIC.res==="close")return `<div class="micres try">👍 ${t("Good effort!","不错！")} ${MIC.heard?`<div class="micheard">${t("I heard","我听到")}: “${esc(MIC.heard)}”</div>`:""}</div>`;
+  if(MIC.res==="none")return `<div class="micres try">${t("I didn't hear you — try again.","没听到——再试一次。")}</div>`;
+  if(MIC.res==="retry")return `<div class="micres try">${t("That didn't work — tap 🎤 to try again.","没成功——点 🎤 再试。")}</div>`;
+  return "";
+}
+
+/* ===== render ===== */
+const app=$("app");
+function render(){ applyFlags(); app.innerHTML = view==="home" ? rHome() : rLesson(); }
+function toolbtns(){
+  return `<button class="iconbtn" data-a="t:zh" title="Chinese 中文开关" style="opacity:${showZh?1:.45}">中</button>
+    <button class="iconbtn" data-a="t:big" title="Text size 字号">${big?"A−":"A+"}</button>`;
+}
+function rHome(){
+  const total=PAT.length, dn=done.size;
+  const last=(function(){try{return localStorage.getItem("pt.last");}catch(e){return null;}})();
+  const lastLesson=last?PAT.find(p=>p.id===last):null;
+  const showCont=lastLesson && dn<total;
+  return `
+  <header>
+    <div class="logo">${LOGO}</div>
+    <div style="flex:1;min-width:0"><h1>Step by Step<span class="zh">一步一步学英语</span></h1></div>
+    ${toolbtns()}
+  </header>
+  <div class="intro">📘 <b>${t("Learn one small step at a time.","一步一步，稳稳地学。")}</b>
+    <span class="zh">每节课只学一个小句型——看一看、听一听、跟着大声说。学习方法参考经典的《新概念英语》第一册。</span></div>
+  <div class="progress"><i style="width:${total?Math.round(dn/total*100):0}%"></i></div>
+  <div class="lead">${dn} / ${total}<span class="zh"> · 已完成</span></div>
+  ${showCont?`<button class="btn btn-primary" style="width:100%;margin:.1rem 0 .9rem" data-a="open:${lastLesson.id}">▶ ${t("Continue","继续")} · ${t("Lesson","第")} ${numOf(lastLesson)}</button>`:""}
+  <div class="plist">
+    ${PAT.map(p=>`<button class="lrow${done.has(p.id)?" done":""}" data-a="open:${p.id}">
+      <span class="lnum">${done.has(p.id)?"✓":numOf(p)}</span>
+      <span class="lbody"><span class="ltitle">${esc(p.title)}</span><span class="lfocus">${esc(p.zh)}</span></span>
+    </button>`).join("")}
+  </div>
+  <footer>
+    <div class="navlinks">
+      <a href="index.html">📚 Lessons 课程</a>
+      <a href="conversations.html">💬 Talk 对话</a>
+      <a href="phrasebook.html">📖 Phrasebook 手册</a>
+    </div>
+    <div style="margin-top:.7rem">Made with ♥ for Mum · 用心为妈妈制作</div>
+  </footer>`;
+}
+function rLesson(){
+  const idx=PAT.indexOf(lesson), n=idx+1, total=PAT.length, nextLesson=PAT[idx+1];
+  const dia=lesson.dia.map(d=>`
+    <div class="bubble ${d[0]==="a"?"them":"you"}">
+      <div class="en">${esc(d[1])}</div><div class="zh">${esc(d[2])}</div>
+      <div class="spk"><button class="speak-btn" data-a="say" data-say="${esc(d[1])}">🔊 ${t("Hear","听")}</button></div>
+    </div>`).join("");
+  const drill=lesson.drill.map((d,i)=>`
+    <div class="ditem">
+      <div class="dtext"><div class="en">${esc(d[0])}</div><div class="zh">${esc(d[1])}</div></div>
+      <div class="dbtns">
+        <button class="mini" data-a="say" data-say="${esc(d[0])}" title="Hear 听">🔊</button>
+        ${SR?`<button class="mini" data-a="mic:${i}" data-say="${esc(d[0])}" title="Say it 我来说">🎤</button>`:""}
+      </div>
+    </div>${micItem===i?micResult():""}`).join("");
+  return `
+  <div class="topbar">
+    <button class="backbtn" data-a="home">‹ ${t("Lessons","课程")}</button>
+    <div style="flex:1;min-width:0"><div class="ctitle">Lesson ${n} · ${esc(lesson.title)}<span class="zh">${esc(lesson.zh)}</span></div></div>
+    ${toolbtns()}
+  </div>
+  <div class="progress"><i style="width:${Math.round(n/total*100)}%"></i></div>
+  <div class="lead">Lesson ${n} / ${total}${done.has(lesson.id)?" · ✓":""}<span class="zh"> · 第 ${n} 课</span></div>
+  <div class="intro">🎯 <b>${esc(lesson.focus[0])}</b><span class="zh">${esc(lesson.focus[1])}</span></div>
+
+  <div class="sec"><div class="sechd">🎧 ${t("Listen","听一听")}</div>
+    <div class="thread">${dia}</div>
+    <div class="row"><button class="btn btn-soft" data-a="sayall">▶ ${t("Play the whole chat","播放整段")}</button></div>
+  </div>
+
+  <div class="sec"><div class="sechd">🔑 ${t("The pattern","句型")}</div>
+    <div class="pbox"><div class="frame">${esc(lesson.frame)}</div><div class="pzh">${esc(lesson.frameZh)}</div>
+      ${lesson.note?`<div class="note">💡 ${esc(lesson.note)}</div>`:""}
+    </div>
+  </div>
+
+  <div class="sec"><div class="sechd">🗣️ ${t("Say it with me","跟我说")}</div>
+    <div class="lead" style="font-weight:700">${t("Tap 🔊 to hear it, then 🎤 to say it yourself.","点 🔊 听一听，再点 🎤 自己说。")}</div>
+    ${drill}
+  </div>
+
+  <div class="row" style="margin-top:1.3rem">
+    <button class="btn btn-primary" data-a="got">✓ ${t("I've got it","学会了")}${nextLesson?" ➜":""}</button>
+    <button class="btn btn-plain" data-a="home">${t("Back to list","返回列表")}</button>
+  </div>
+  <div class="spacer"></div>`;
+}
+
+/* ===== flow ===== */
+function openLesson(id){ lesson=PAT.find(p=>p.id===id); if(!lesson)return; micItem=-1; micReset();
+  try{localStorage.setItem("pt.last",id);}catch(e){} view="lesson"; render(); window.scrollTo(0,0); }
+function gotIt(){ if(!lesson)return; done.add(lesson.id); saveDone(); const nx=PAT[PAT.indexOf(lesson)+1];
+  if(nx){ openLesson(nx.id); } else { view="home"; micReset(); render(); window.scrollTo(0,0); } }
+
+document.addEventListener("click",e=>{
+  const el=e.target.closest("[data-a]"); if(!el)return;
+  const a=el.dataset.a;
+  if(a==="home"){view="home";micItem=-1;micReset();render();window.scrollTo(0,0);return;}
+  if(a.startsWith("open:")){openLesson(a.slice(5));return;}
+  if(a==="say"){say(el.dataset.say);return;}
+  if(a==="sayall"){sayAll();return;}
+  if(a.startsWith("mic:")){micItem=+a.slice(4);startListen(el.dataset.say||"");return;}
+  if(a==="got"){gotIt();return;}
+  if(a==="t:zh"){showZh=!showZh;storeBool("pt.zh",showZh);render();return;}
+  if(a==="t:big"){big=!big;storeBool("pt.big",big);render();return;}
+});
+
+render();
+</script>
+</body>
+</html>
